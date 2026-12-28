@@ -1,0 +1,185 @@
+\begin{thebibliography}{10}
+
+\bibitem[Applebaum et~al.(2026)Applebaum, Dick, Gentile, Kaplan, and
+  Koren]{applebaum26a}
+Lorne Applebaum, Travis Dick, Claudio Gentile, Haim Kaplan, and Tomer Koren.
+\newblock Optimal learning from label proportions with general loss functions.
+\newblock In {\em Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306 of {\em Proceedings of Machine Learning Research},
+  pages 3228--3275. PMLR, 2026.
+
+\bibitem[Bernstein and Sheldon(2016)]{bernstein2016}
+Garrett Bernstein and Daniel Sheldon.
+\newblock Consistently estimating {Markov} chains with noisy aggregate data.
+\newblock In {\em Proceedings of the 19th International Conference on
+  Artificial Intelligence and Statistics}, volume~51 of {\em Proceedings of
+  Machine Learning Research}, pages 1142--1150. PMLR, 2016.
+
+\bibitem[Bogdanov et~al.(2019)Bogdanov, Mande, Thaler, and
+  Williamson]{bogdanov2019}
+Andrej Bogdanov, Nikhil~S. Mande, Justin Thaler, and Christopher Williamson.
+\newblock Approximate degree, secret sharing, and concentration phenomena.
+\newblock In {\em Approximation, Randomization, and Combinatorial Optimization.
+  Algorithms and Techniques ({APPROX/RANDOM} 2019)}, volume 145 of {\em
+  LIPIcs}, pages 71:1--71:21, 2019.
+
+\bibitem[Busa-Fekete et~al.(2023)Busa-Fekete, Choi, Dick, Gentile, and
+  Munoz~Medina]{easy2023}
+R{\'o}bert Busa-Fekete, Heejin Choi, Travis Dick, Claudio Gentile, and Andres
+  Munoz~Medina.
+\newblock Easy learning from label proportions.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~36, pages 14957--14968, 2023.
+
+\bibitem[Busa-Fekete et~al.(2025)Busa-Fekete, Dick, Gentile, Kaplan, Koren, and
+  Stemmer]{busafekete25a}
+Robert~Istvan Busa-Fekete, Travis Dick, Claudio Gentile, Haim Kaplan, Tomer
+  Koren, and Uri Stemmer.
+\newblock Nearly optimal sample complexity for learning with label proportions.
+\newblock In {\em Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of {\em Proceedings of Machine Learning Research},
+  pages 5943--5976. PMLR, 2025.
+
+\bibitem[Diaconis and Griffiths(2012)]{diaconis2012}
+Persi Diaconis and Robert Griffiths.
+\newblock Exchangeable pairs of {Bernoulli} random variables, {Krawtchouck}
+  polynomials, and {Ehrenfest} urns.
+\newblock {\em Australian \& New Zealand Journal of Statistics}, 54\penalty0
+  (1):\penalty0 81--101, 2012.
+
+\bibitem[Diaconis and Griffiths(2014)]{diaconis2014}
+Persi Diaconis and Robert Griffiths.
+\newblock An introduction to multivariate {Krawtchouk} polynomials and their
+  applications.
+\newblock {\em Journal of Statistical Planning and Inference}, 154:\penalty0
+  39--53, 2014.
+
+\bibitem[Donoho(1994)]{donoho1994}
+David~L. Donoho.
+\newblock Statistical estimation and optimal recovery.
+\newblock {\em The Annals of Statistics}, 22\penalty0 (1):\penalty0 238--270,
+  1994.
+
+\bibitem[Donoho and Liu(1991)]{donoholiu1991}
+David~L. Donoho and Richard~C. Liu.
+\newblock Geometrizing rates of convergence, {II}.
+\newblock {\em The Annals of Statistics}, 19\penalty0 (2):\penalty0 633--667,
+  1991.
+
+\bibitem[Eagleson(1969)]{eagleson1969}
+G.~K. Eagleson.
+\newblock A characterization theorem for positive definite sequences on the
+  {Krawtchouk} polynomials.
+\newblock {\em Australian Journal of Statistics}, 11\penalty0 (1):\penalty0
+  29--38, 1969.
+
+\bibitem[Eichenauer-Herrmann and Ickstadt(1992)]{eichenauer1992}
+J.~Eichenauer-Herrmann and K.~Ickstadt.
+\newblock Minimax estimators for a bounded location parameter.
+\newblock {\em Metrika}, 39:\penalty0 227--237, 1992.
+
+\bibitem[Good(1975)]{good1975}
+I.~J. Good.
+\newblock A new formula for cumulants.
+\newblock {\em Mathematical Proceedings of the Cambridge Philosophical
+  Society}, 78\penalty0 (2):\penalty0 333--337, 1975.
+
+\bibitem[Groeneveld and Van~Kampen(1977)]{groeneveld1977}
+J.~Groeneveld and N.~G. Van~Kampen.
+\newblock A simple proof of an identity of {Good}.
+\newblock {\em Mathematical Proceedings of the Cambridge Philosophical
+  Society}, 81\penalty0 (2):\penalty0 183--184, 1977.
+
+\bibitem[Ibragimov and Has'minskii(1981)]{ibragimov1981}
+I.~A. Ibragimov and R.~Z. Has'minskii.
+\newblock {\em Statistical Estimation: Asymptotic Theory}.
+\newblock Springer-Verlag, New York, 1981.
+
+\bibitem[Kuk et~al.(2010)Kuk, Xu, and Yang]{kuk2010}
+Anthony Y.~C. Kuk, Jinfeng Xu, and Yaning Yang.
+\newblock A study of the efficiency of pooling in haplotype estimation.
+\newblock {\em Bioinformatics}, 26\penalty0 (20):\penalty0 2556--2563, 2010.
+
+\bibitem[Le~Cam(1986)]{lecam1986}
+Lucien Le~Cam.
+\newblock {\em Asymptotic Methods in Statistical Decision Theory}.
+\newblock Springer Series in Statistics. Springer-Verlag, New York, 1986.
+
+\bibitem[Le~Cam and Yang(2000)]{lecamyang2000}
+Lucien Le~Cam and Grace~Lo Yang.
+\newblock {\em Asymptotics in Statistics: Some Basic Concepts}.
+\newblock Springer Series in Statistics. Springer-Verlag, New York, second
+  edition, 2000.
+
+\bibitem[Li et~al.(2024)Li, Chen, Javanmard, and Mirrokni]{li24b}
+Gene Li, Lin Chen, Adel Javanmard, and Vahab Mirrokni.
+\newblock Optimistic rates for learning from label proportions.
+\newblock In {\em Proceedings of Thirty Seventh Conference on Learning Theory},
+  volume 247 of {\em Proceedings of Machine Learning Research}, pages
+  3437--3474. PMLR, 2024.
+
+\bibitem[Louis(1982)]{louis1982}
+Thomas~A. Louis.
+\newblock Finding the observed information matrix when using the {EM}
+  algorithm.
+\newblock {\em Journal of the Royal Statistical Society: Series B
+  (Methodological)}, 44\penalty0 (2):\penalty0 226--233, 1982.
+
+\bibitem[Lukkarinen and Marcozzi(2016)]{lukkarinen2016}
+Jani Lukkarinen and Matteo Marcozzi.
+\newblock Wick polynomials and time-evolution of cumulants.
+\newblock {\em Journal of Mathematical Physics}, 57\penalty0 (8):\penalty0
+  083301, 2016.
+
+\bibitem[Ma et~al.(2026)Ma, Wang, Zhang, Wu, Ishida, Niu, and Sugiyama]{ma2026}
+Tianhao Ma, Wei Wang, Yivan Zhang, Dong-Dong Wu, Takashi Ishida, Gang Niu, and
+  Masashi Sugiyama.
+\newblock Rethinking learning from label proportions via moment matching.
+\newblock In {\em Advances in Neural Information Processing Systems}, 2026.
+\newblock arXiv:2610.21262.
+
+\bibitem[Pollard(2011)]{pollard2011}
+David Pollard.
+\newblock Some thoughts on {Le Cam}'s statistical decision theory.
+\newblock arXiv:1107.3811, 2011.
+
+\bibitem[Polyanskiy et~al.(2017)Polyanskiy, Suresh, and Wu]{population2017}
+Yury Polyanskiy, Ananda~Theertha Suresh, and Yihong Wu.
+\newblock Sample complexity of population recovery.
+\newblock In {\em Proceedings of the 2017 Conference on Learning Theory},
+  volume~65 of {\em Proceedings of Machine Learning Research}, pages
+  1589--1618. PMLR, 2017.
+
+\bibitem[Polyanskiy and Wu(2026)]{pw2026}
+Yury Polyanskiy and Yihong Wu.
+\newblock Dualizing {Le Cam}'s method for functional estimation {I}: General
+  theory.
+\newblock {\em The Annals of Statistics}, 54\penalty0 (1):\penalty0 1--24,
+  2026.
+
+\bibitem[Sheldon et~al.(2013)Sheldon, Sun, Kumar, and Dietterich]{sheldon2013}
+Daniel Sheldon, Tao Sun, Akshat Kumar, and Tom Dietterich.
+\newblock Approximate inference in collective graphical models.
+\newblock In {\em Proceedings of the 30th International Conference on Machine
+  Learning}, volume 28(3) of {\em Proceedings of Machine Learning Research},
+  pages 1004--1012. PMLR, 2013.
+
+\bibitem[Sheldon and Dietterich(2011)]{sheldon2011}
+Daniel~R. Sheldon and Thomas~G. Dietterich.
+\newblock Collective graphical models.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~24, 2011.
+
+\bibitem[Speed(1986)]{speed1986}
+T.~P. Speed.
+\newblock Cumulants and partition lattices {II}: generalised {$k$}-statistics.
+\newblock {\em Journal of the Australian Mathematical Society, Series A, Pure
+  Mathematics and Statistics}, 40\penalty0 (1):\penalty0 34--53, 1986.
+
+\bibitem[Xu and Kuk(2015)]{xu2015}
+Jinfeng Xu and Anthony Kuk.
+\newblock On pooling of data and its relative efficiency.
+\newblock {\em International Statistical Review}, 83\penalty0 (2):\penalty0
+  309--323, 2015.
+
+\end{thebibliography}

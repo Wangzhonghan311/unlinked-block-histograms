@@ -1,0 +1,1329 @@
+% Signed preprint v1.3.1.
+\documentclass[12pt,pmlr]{jmlr}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+% Access the copyright glyph in the Times 8r font already used by the class.
+\makeatletter
+\DeclareRobustCommand{\textcopyright}{{\font\copyface=ptmr8r at \f@size pt\copyface\char"A9}}
+\makeatother
+\jmlrvolume{}\jmlryear{}\jmlrpages{}
+\jmlrproceedings{Preprint}{Preprint v1.3.1}
+\jmlrworkshop{}
+\editor{}\jmlrauthors{Zhonghan Wang}
+\makeatletter
+\renewcommand*{\@titlefoot}{\hfill\small\thepage\hfill}
+\makeatother
+
+\hypersetup{pdftitle={Estimating Joint Queries from Unlinked Block Histograms},
+  pdfauthor={Zhonghan Wang},pdfsubject={Preprint v1.3.1}}
+\newtheorem{headth}{Theorem}
+\newtheorem{tdlemma}{Lemma}
+\newtheorem{supportprop}{Proposition}[section]
+\newtheorem{supportcor}[supportprop]{Corollary}
+\newtheorem{supportlem}[supportprop]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\eps}{\epsilon}
+\newcommand{\rad}{\min\{1,I^{-1/2}\}}
+\DeclareMathOperator{\supp}{supp}
+\setcounter{tocdepth}{1}
+\title{Estimating Joint Queries from Unlinked Block Histograms}
+\author[Wang]{\Name{Zhonghan Wang} \\ \addr Independent Researcher}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+Unlinked block counts hide which features occurred in the same record. For one fixed partition and equal batch sizes, uniform approximation by low block-order interactions determines the batch-complexity exponent between consecutive precision thresholds. At finite positive top information, three designs with identical limiting Fisher coordinates at the uniform law have strictly ordered unrestricted minimax risks for the same four-bit query. On fixed support, diffuse batches of mixed block orders at least three have the exact unrestricted parity risk of a bounded Gaussian location experiment. The proof corrects residual products using cross-fitted cumulants. On a fixed pure-parity fiber, every bounded-information array admits a possibly nonunique three-factor representation along a subsequence on compact interiors. Closed-interval absolute risks converge, even when boundary observations prevent simulation in one direction.
+\end{abstract}
+\section{What can unlinked counts tell us?}
+A factory reports four defect counts for each shift of $b$ items. The count of items with all four defects is missing.  For four separately reported bits, absolute error $1/8$ at confidence $0.9$ costs $\Theta(b)$ shifts. Any fixed tolerance strictly between zero and $1/16$ costs $\Theta(b^2)$.
+
+\textbf{Precision selects interactions.} A defect conjunction often uses only a few fields of a much larger log. Fixing its support allows arbitrary dependence among these fields while the pool sizes and number of shifts grow. When every nonconstant character's information vanishes or diverges, the exact limiting unrestricted absolute risk is the uniform distance to the span of the visible characters and the constant.
+
+\textbf{At critical information the observations matter.} A complete pilot row, a two-block pilot and a diffuse design have identical limiting Fisher coordinates but three different unrestricted AND risks. The first theorem identifies the diffuse risk for mixtures of orders at least three on fixed support. The second describes the experiments that can survive at bounded information on a fixed one-dimensional pure-parity fiber, up to subsequence and equivalence.
+
+\citeauthor*{kuk2010} (\citeyear{kuk2010}, Appendix A) obtain single-pool information of order $b^{2-L}$ at linkage equilibrium and allow dependence within independent blocks. \citet[Theorem~1]{xu2015} give a joint-cumulant efficiency ladder ($b^{1-L}$ relative to linked rows) and study unequal pools. An efficiency ratio at one row law for one parameter controls neither sixth-order bias from products of third cumulants nor minimax risk uniformly over row laws and arbitrarily imbalanced batch sizes. Our finite-batch bound follows paths on which several interactions vary together.
+\clearpage
+\section{Main results}\label{sec:model}
+All rows in independent batches are i.i.d.\ from a common law $P$ on a fixed binary cube. In batch $i$ of known size $b_i$ the observations are the labeled block histograms for a known partition. For a query $f$ on a nonempty support $S$, write $\chi_T(x)=\prod_{v\in T}x_v$ and let $k_i(T)$ count blocks meeting $T$. Here $Pf=\E_P f$. Under uniform rows $U_0$, the diagonal Fisher coordinate is $I_j(T)=\sum_i b_i^{\,2-k_i(T)}$ in design $j$. Let $R_j(f)=\inf_{\widehat m}\sup_P\E_P|\widehat m-Pf|$ and $\widehat f(T)=U_0(f\chi_T)$. On the pure-parity fiber $P_t=U_0(1+t\chi_S)$ all proper nonconstant moments vanish. Set $A_\rho=[-\rho,\rho]$. In the Gaussian experiment $G_\lambda$ one sees $N(t,1/\lambda)$; write $r(\lambda)$ for its minimax absolute error for $t\in A_1$.
+
+\begin{tdlemma}[Marked-row information]\label{lem:fisher}
+For one batch of $b$ rows along $P_u=P_0+uD\ge\alpha U_0$ ($0<\alpha<1$, $0\le u\le1$), write $q_u=P_u^{*b}$ for the histogram law, $d_T=D\chi_T$ and $N=1+\operatorname{Bin}(b-1,\alpha)$. Then
+\begin{equation}
+ J_2(u):=\sum_{H:q_u(H)>0}\frac{\dot q_u(H)^2}{q_u(H)}
+ \ \le\ \frac{b^2}{\alpha}\sum_{T\ne\varnothing} d_T^2\,\E N^{-k(T)}.\label{eq:fisher}
+\end{equation}
+\end{tdlemma}
+For experiments $E,F$, $\delta(E,F)$ is the least worst-case TV error of a kernel from $E$ to $F$, and $\Delta(E,F)=\max\{\delta(E,F),\delta(F,E)\}$.
+
+\begin{headth}[Unrestricted diffuse minimax risk for mixed orders]\label{th:A}
+Fix $s=|S|$. For $3\le k_i(S)\le s$ let $a_i=b_i^{2-k_i(S)}$. If $\max_i a_i\to0$ and $\sum_i a_i\to\lambda\in(0,\infty)$, then $R_j(\chi_S)\to r(\lambda)$. If all nonconstant proper moments with nonzero coefficients in $f$ are uniformly consistently estimable in mean, then $R_j(f)\to|\widehat f(S)|r(\lambda)$.
+\end{headth}
+
+
+\begin{headth}[Bounded information on a fixed pure-parity fiber]\label{th:B}
+Suppose $\sup_j I_j(S)<\infty$. There is one subsequence with $I_j(S)\to I$. On each $A_\rho$ with $0<\rho<1$, the experiments on this subsequence have vanishing Le Cam distance to
+\[
+ E_{\mathrm{atom}}\otimes C^{\otimes r}\otimes G_d,
+ \qquad \lambda_{\mathrm{atom}}+r+d=I .
+\]
+All factors share $t$. Persistent finite batches form $E_{\mathrm{atom}}$, a possibly countable product of total information $\lambda_{\mathrm{atom}}$. Each escaping two-block batch gives a standard normal pair $C_t$ of correlation $t$. The diffuse remainder $H_j$ supplies the shift $G_d$ (trivial at $d=0$). Absolute risks converge on $A_1$ to the product risk with natural endpoint laws. On $A_1$, $H_j$ is asymptotically equivalent to its observed parity flags times an independent $G_d$. This fiber representation need not be unique.
+\end{headth}
+For example, a random ordering recovers two ordered complete rows from a linked size-two histogram. Both descriptions give persistent information two.
+
+
+\clearpage
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}p{.33\linewidth}p{.30\linewidth}p{.28\linewidth}@{}}
+Design or regime & \shortstack[l]{Pure-parity experiment\\or parity risk} & Unrestricted limiting absolute risk\\ \hline
+Every nonconstant $I_j(T)$ tends to $0$ or $\infty$ & --- & $\operatorname{dist}_\infty(f,V)$ for $f$\\
+Bounded $I_j(S)$ & Subsequence on compact interiors: three factors & Depends on design\\
+Diffuse, mixed orders & Gaussian risk $r(\lambda)$ & $r(\lambda)$ for parity\\ \hline
+Four-bit diffuse & $r(1)<37/75$ & $r(1)/16$ for AND\\
+Complete row plus background & $1/2$ & $1/32$ for AND\\
+Size two on $12\mid34$ plus background & $r_B>27/52$ & $\ge r_B/16$ for AND
+\end{tabular}
+\caption{The middle column describes the pure-parity fiber and the right gives minimax risk over all row laws. $V$ spans the constant and the diverging characters. In the final three rows, all 14 nonconstant proper coordinates diverge and top information tends to one. AND has top coefficient $1/16$. The pilots share $j$ size-$j^2$ batches of each of $12\mid3\mid4$ and $1\mid2\mid34$. The diffuse design uses $\lfloor b/2\rfloor$ size-$b$ batches of each partition.}\label{tab:regimes}
+\end{table}
+
+All minimax risks under expected absolute loss allow randomized estimators (conditional averaging weakly reduces risk by convexity), and a posterior median is a deterministic Bayes action under any fixed prior.
+
+In the four-bit example the common pilot background leaves just the top parity unresolved in the limit. One extra linked row and one size-two batch on $12\mid34$ both contribute one unit to that coordinate. A complete row always gives a parity sign. A tied column can leave the size-two pilot without one. The diffuse design accumulates its unit of information across many weak batches.
+
+\section{Information, estimation and the pure-fiber limit}\label{sec:marked}\label{sec:lik}
+\paragraph{Proof of Lemma~\ref{lem:fisher}.}
+Differentiate the convolution of histogram increments to mark one row:
+$\dot q_u=bD*P_u^{*(b-1)}$. Write each of the other rows as a mixture with uniform weight $\alpha$. Reveal its mixture label and, for a nonuniform draw, its value. The revealed counts translate the numerator and denominator equally. Cauchy--Schwarz for this mixture, retaining the marked row's uniform component in the denominator, bounds $J_2(u)$ by $b^2/\alpha$ times the expected squared norm of $\E[(D/U_0)(X_1)\mid H_N]$ for $N$ uniform rows. Conditional on their tables, each block independently permutes its multiset. Thus a marked-row character projects to the product of its local empirical means. Each nonconstant mean has squared norm $1/N$. Distinct local characters are orthogonal, including to the constant. Expanding $D/U_0$ gives \eqref{eq:fisher} for the whole direction. This uses the conditional-score identity \citep{louis1982} along a path through dependent laws.
+
+For a signed measure with $\nu 1=0$, $\|\nu\|_1\le1$, write $\nu^\pm$ for its Jordan parts. At fixed $0<\gamma<1$ smooth both endpoints by uniform mass:
+\begin{equation}
+ P_\pm=(1-\gamma\|\nu\|_1)U_0+2\gamma\nu^\pm .\label{eq:endpoints}
+\end{equation}
+The segment has uniform weight at least $\alpha=1-\gamma$. The beta integral in Appendix~\ref{app:phase} gives $\E N^{-k}\le k!/(\alpha b)^k$. Integration of the square-root likelihood speed and multiplication of independent affinities give, for the full laws $Q_\pm$ and $H(p,q)=\|\sqrt p-\sqrt q\|_2$,
+\begin{equation}
+ H^2(Q_+,Q_-)\le \gamma^2 s!(1-\gamma)^{-(s+1)}
+ \sum_{T\ne\varnothing} I_j(T)(\nu\chi_T)^2 .\label{eq:energy}
+\end{equation}
+Write $\mathcal E_I(\nu)$ for the weighted sum in \eqref{eq:energy}. The single-batch squared distance is at most $\int_0^1 J_2(u)\,du/4$ and the product squared distance is at most their sum. Integrating the losses against the common mass yields
+\begin{equation}
+ R_j(f)\ge\gamma|\nu f|\{1-\TV(Q_+,Q_-)\},\qquad \TV\le H .\label{eq:common}
+\end{equation}
+
+\begin{supportprop}[Complete histogram likelihood]\label{th:lik}
+In a batch meeting $S$ in $k$ pieces, let $Y_h$ be the row parity on piece $h$. Let $U_{hm}$ be the mean of products over the $\binom bm$ subsets of $m$ local signs in its observed multiset. On the pure fiber the full histogram laws satisfy
+\begin{align}
+ dQ_t/dQ_0&=\sum_{m=0}^b t^m H_m,\qquad H_m=\binom bm\prod_h U_{hm},\label{eq:lr}\\
+ \E_0H_mH_\ell&=\1_{\{m=\ell\}}\binom bm^{2-k},\qquad
+ \chi^2(Q_t\|Q_0)=\sum_{m=1}^b t^{2m}\binom bm^{2-k}.\label{eq:chi}
+\end{align}
+In particular $D(Q_t\|Q_0)\le A_s t^2 b^{2-k}$ for $|t|\le1/2$, where $A_s=4/3+4(\max\{s-2,0\})!$.
+\end{supportprop}
+Condition the ordered likelihood $\prod_r(1+t\prod_h Y_{rh})$ on all the tables at zero. A fixed $m$-subset contributes $\prod_h U_{hm}$ by independent permutations. Distinct subsets in one column have zero inner product. This yields both identities, including the top degree $m=b$. For $k\ge2$ and $x=t^2\le1/4$, the interior terms sum to at most $4xb^{2-k}/3$, and $x^b\le4(k-2)!\,xb^{2-k}$. For $k=1$ use $\log(1+\chi^2)=b\log(1+x)$. Appendix~\ref{app:lower} also gives the parameter-free kernel back to the full tables. At $k=2$ this expansion is of Lancaster--Krawtchouk type \citep{eagleson1969,diaconis2012,diaconis2014}.
+
+\begin{supportprop}[Heterogeneous parity estimation]\label{th:risk}
+For each nonempty $T$ of size at most $s$, let $w_T=\min(1,I_j(T)^{-1/2})$, with $0^{-1/2}=\infty$. Then $w_T/(16\sqrt{A_s})\le R_j(\chi_T)\le C_s w_T$ for every finite design.
+\end{supportprop}
+Tensor the finite-amplitude KL bound and test zero against $w_T/(2\sqrt{A_s})$ for the lower bound. For the upper bound group by the actual partition induced on $T$. In each type the observable $W_h$ is the sum of local signs over a batch. An unequal-size version of the cumulant kernel of \citet{good1975} uses $h$ independent batches, with sizes $b_g$, roots $z_g=e^{2\pi\mathrm{i}g/h}$ and $u=\sum b_gz_g/\sum b_g$. In one designated column use $z_g/b_g$ and in the others $z_g-u$. A cumulant block $A$ containing the designated column gets multiplier $\sum_g z_g(z_g-u)^{|A|-1}=h\1_{\{|A|=h\}}$. Only the full cumulant survives. Independent products for the blocks of a partition, summed over partitions, recover the raw moment (Lemma~\ref{lem:contrast}; see also \citealp{groeneveld1977,speed1986}).
+Pair arbitrary sizes for two blocks and form dyadic size groups for $k\ge3$. For $B\le b_i<2B$ each complete $k$-batch group has variance $O_s(B^{k-2})$. At most $k-1$ batches per type and scale are left over. Summing their geometric information loss gives $I_j(T)\le D_sJ+E_s$, with $J$ the retained precision. Precision weighting now gives the upper bound, and the zero estimate covers bounded information. For a concrete two-block group, let $A,C$ be the two vectors of column means at respective sizes $a,b$. The covariance kernel is
+\[
+ K=\frac{(A_1-C_1)(A_2-C_2)}{1/a+1/b}.
+\]
+Adding $A_1 C_2$ estimates the uncentered moment. The denominator adapts even to an arbitrarily large ratio $a/b$. In higher orders forming the group within one size range keeps its second moment on the required scale. This argument also estimates proper subsets of a type's local signs. From the observed column sums the subset recursion evaluates one $k$-batch group in $O(k^2 3^k)$ arithmetic operations using $2^k$ states. A bit-complexity bound would also have to account for operand precision.
+
+\begin{supportprop}[Diffuse pure-parity limit]\label{th:gaussian}
+On $P_t$, if $\max_i a_i\to0$ and $\sum_i a_i\to\lambda>0$ finite, the experiments $E_j$ converge to $G_\lambda$ on every $A_\rho$, $\rho<1$. On $A_1$ the absolute minimax risk tends to $r(\lambda)$, $\delta(E_j,G_\lambda)\to0$, and $\delta(G_\lambda,E_j)\to1$.
+\end{supportprop}
+The linear score $H_{i1}=b_i^{1-k_i}\prod_h W_{ih}$ has null variance $a_i$ and fourth moment $(3-2/b_i)^{k_i}a_i^2$. On compact interiors the squared remainder after $1+tH_{i1}$ is $O_{\rho,s}(a_i^2)$ by \eqref{eq:chi}. Since $\sum_i a_i^2=o(1)$, the product log likelihood is $t\sum_i H_{i1}-\lambda t^2/2+o_P(1)$ and the null sum tends to $N(0,\lambda)$. Quantile coupling and convergence of likelihood inner products yield both simulation kernels uniformly on compact interiors \citep{lecam1986,pollard2011,lecamyang2000}. Flipping one bit independently in each record sends $t$ to $ct$ and yields the closed risk limit. For reverse simulation, choose $K$ positive parameters with average $n_j^{-1}\sum_i t^{b_i}=h/(K+1)$, $1\le h\le K$. They tend to one, yet averaging the $n_j$ independent batch flags decodes $h$ with vanishing error. The coalescing Gaussian laws have success at most $1/K+o(1)$. Appendix~\ref{app:gaussian} proves each step without using either headline theorem.
+
+\section{Why the unrestricted risk is Gaussian}\label{sec:unres}
+We prove Theorem~\ref{th:A}. The lower bound follows by restricting to $P_t$ in Proposition~\ref{th:gaussian}. On that line $P_t f=\widehat f(\varnothing)+t\widehat f(S)$. For the upper bound the estimator must operate when every lower interaction is unknown. Order the pieces of each induced partition by least field. On a subsequence where the information mass of each type converges, retain the types of positive limiting mass. Their total information tends to $\lambda$.
+
+\paragraph{Triangular residuals.}
+In one retained type let $Y$ be the $k$ local row parities, $K=[k]$, $\theta=\E\prod_hY_h$, $\mu=\E Y$, $\Sigma=\Cov Y$, and $W_i$ the observed vector of sums. For $\tau>0$ regress each coordinate on its predecessors in $D=\Sigma+\tau\,\mathrm{Id}$. The unit lower-triangular residual map $L$ makes $LDL^\top$ diagonal. Add independent $\xi_i\sim N_k(0,\tau\,\mathrm{Id})$ and write
+\[
+ U_i=L\{(W_i-b_i\mu)/\sqrt{b_i}+\xi_i\},\quad
+ M_i=\prod_h U_{ih},\quad c_A(L)=\operatorname{cum}((LY)_h:h\in A).
+\]
+For any unit lower-triangular matrix $L$ the top row cumulant is $c_K(L)=\theta+h_L(m_{<k})$, where $m_A=\E\prod_{h\in A}Y_h$. A term using $k$ distinct indices $j_h\le h$ must have $j_h=h$ for every $h$. Every other monomial reduces to proper moments by $Y_h^2=1$. At three blocks this gives $\sqrt{b_i}\E M_i=\theta+h_L$. In general the centered distinct-label cumulants of the jittered sums vanish at orders one and two. Higher ones scale as $b_i^{1-|A|/2}c_A(L)$, so
+\begin{equation}
+ b_i^{k/2-1}\E M_i
+ =\sum_{\pi\in\Pi(K):\,\min_{A\in\pi}|A|\ge3}
+      b_i^{|\pi|-1}\prod_{A\in\pi}c_A(L).\label{eq:rawres}
+\end{equation}
+Here $\Pi(K)$ is the set of partitions of the labels. At six blocks take two independent triples with densities $1+u\chi_{123}$ and $1+v\chi_{456}$ and $uv\ne0$. Now $L=\mathrm{Id}$ and the joint sixth cumulant vanishes by independence. The surviving $3+3$ partition gives scaled raw mean $b_iuv$ for target $uv$. Estimating the two triple cumulants consistently alone gives no bound on the error after multiplication by $b_i$.
+
+\paragraph{Debiasing each fold.}
+Reserve a largest batch in the type. Sort the others by decreasing size and alternate them into two folds. Each evaluation fold $F$ uses the opposite fold plus the reserve as training data $H$. Write $J_m(B)=\sum_{i\in B}b_i^{2-m}$. For $1\le m<k$, $J_m(H)\to\infty$ and $J_m(F)\le C J_m(H)$. At $m=1$ match each evaluation size to a preceding training size, including the reserve. For $m\ge2$ the alternate weights increase and are at most one, and $J_m\ge b_{\min}^{k-m}J_k$. This controls even a single dominating size. Proposition~\ref{th:risk} estimates each proper $m$-sign moment with error $O_P(J_m(H)^{-1/2})$. Clip the moments, project the fitted covariance onto the positive semidefinite cone, and compute the jittered residual map $\widehat L$.
+
+Use the square-free polynomial ring $z_h^2=0$, writing $z_A=\prod_{h\in A}z_h$. A cumulant subtraction of Wick type \citep{lukkarinen2016} leaves the top coefficient observable. Put $V_i=\widehat L(W_i/\sqrt{b_i}+\xi_i)$, $w_i=\sqrt{a_i}$. For a proper set $A$ of $m$ labels the fitted cumulant is
+\[
+ \widehat C_{i,A}=b_i^{1-m/2}\widehat c_A(\widehat L)
+    +\1_{\{m=2\}}\tau(\widehat L\widehat L^\top)_{h\ell}
+ \qquad (A=\{h,\ell\}\text{ in the pair term}).
+\]
+In particular the linear term fits the batch mean at scale $\sqrt{b_i}$; treating a dominating batch as an ordinary replicate would miss this scale. Let $e_{i,A}=C_{i,A}-\widehat C_{i,A}$ at the same matrix. Then
+\begin{align}
+ Q_i&=[z_K]\exp\Big(\sum_h z_h V_{ih}-
+                 \sum_{\varnothing\ne A\subsetneq K}\widehat C_{i,A}z_A\Big),\label{eq:wick}\\
+ \E(Q_i\mid H)&=w_i c_K(\widehat L)
+          +\sum_{\pi\in\Pi(K):\,|\pi|\ge2}\prod_{A\in\pi}e_{i,A}.\label{eq:wickmean}
+\end{align}
+The moment generating polynomial cancels the fitted terms in the exponent. Every remaining bias product contains at least two errors. For $m=|A|$ their squared sum over $F$ is $O_P(J_m(F)/J_m(H))=O_P(1)$. Apply Cauchy--Schwarz to two factors and bound the others by their maxima. Even with unequal sizes, each weighted remainder sums to $O_P(\max_i w_i)=o_P(1)$.
+
+\paragraph{Preserving the noise level.}
+Sum $w_iQ_i-a_i h_{\widehat L}(\widehat m)$ across both evaluation folds and types, and divide by their total information $I_*\to\lambda$. The row correction is consistent. Conditionally centered, the fitted numerator differs by $o_P(1)$ from the sum of $w_i(M_i-\E M_i)$ on the same observations. At a fixed fitted matrix the difference is a finite sum of products, each containing a nuisance error multiplied by a bounded-moment polynomial in the evaluation data. Conditional independence within the evaluation fold bounds its weighted variance by
+\[
+ O_P(1)\,\max_i a_i\sum_A\sum_{i\in F}e_{i,A}^2=o_P(1).
+\] Replacing $\widehat L$ by $L$ costs $O_P(\|\widehat L-L\|^2\sum_i a_i)$ within a type, and the proper higher cumulants at $L$ are $O(b_{\min}^{-1/2})$. Appendix~\ref{app:unrestricted} proves these bounds. Adding the two errors requires no independence between folds.
+
+Gaussian moment pairing gives $\Var M_i=\det D+o(1)$. Hadamard's inequality yields
+\[
+ \det(\Sigma+\tau\,\mathrm{Id})\le\prod_h(1-\mu_h^2+\tau)\le(1+\tau)^k .
+\]
+Estimate the pooled variance $I_*^{-2}\sum_i a_i\det D_{g(i)}$ and add independent normal noise for the shortfall to $(1+\tau)^s/I_*$. A fourth-moment triangular-array CLT gives limiting error $N(0,(1+\tau)^s/\lambda)$ along each convergent row-law sequence. Apply a bounded continuous near-minimax Gaussian rule, use simplex compactness and let $\tau\downarrow0$. This proves the upper bound through singular row laws. For a general query, add uniformly consistent estimates of the proper terms with nonzero coefficients. A proper subset of fields can still meet every block, which explains the separate hypothesis for $f$.
+
+\section{What survives at bounded information}\label{sec:bounded}
+\paragraph{Extraction in the interior.}
+For Theorem~\ref{th:B}, each batch on the pure fiber is equivalent to its $k$ local parity sums. Bounded $I_j(S)$ bounds the number of batches of each finite $(b,k)$ and of all batches with $k\le2$. Stabilize their finite multiplicities by diagonal extraction. One-block sizes cannot escape. Among the two-block sizes fix the number $r$ that escape. In the remaining list match an increasing prefix of persistent finite sizes \emph{exactly}; its limiting information is $\lambda_{\mathrm{atom}}$. The unmatched $k\ge3$ batches have $\max_i a_i\to0$ and total mass tending to $d=I-r-\lambda_{\mathrm{atom}}$. On $A_\rho$ a persistent tail of mass $h$ has TV distance to its null at most $\tfrac12\sqrt{\exp(C_{\rho,s}h)-1}$ by the Gram bound. Hence a kernel can fill the missing tail. For an escaping two-block batch its Gram kernel $\sum_{m=0}^b(tu)^m$ tends to $(1-tu)^{-1}$. A null quantile coupling takes the normalized degree-$m$ column polynomial to the corresponding Hermite polynomial in $L^2$. Geometric tails then give both kernels to the correlated Gaussian pair $C_t$. The remaining positive mass supplies $G_d$ by Proposition~\ref{th:gaussian}; at zero mass fill from the null. Appendix~\ref{app:bounded} constructs the kernels. All extractions depend only on batch sizes and orders, so the subsequence works for every $\rho<1$. The two Gaussian factors retain different observations even when both have information one at zero. The score of a correlation pair is $X_1X_2$ at zero, with independent standard normal coordinates. Its local TV slope is $\E|X_1X_2|/2=1/\pi$. For a unit shift the slope is $\E|X_1|/2=1/\sqrt{2\pi}$. The contraction of TV under a kernel precludes equivalence of these two factors.
+
+\paragraph{Conditioning through the endpoints.}
+Nonregular likelihood limits can retain information in events whose probabilities change sharply near a parameter boundary \citep[pp.~241--320]{ibragimov1981}. Here the event is observable: the product of all local signs in a size-$b$ batch is $H_b=f\in\{-1,1\}$ with probability $(1+ft^b)/2$. The top likelihood degree therefore need not decay as $t$ approaches either endpoint. Conditional on a flag, complementing a row subset gives $H_{b-m}=fH_m$. Pairing these two degrees in \eqref{eq:lr} and dividing by the flag likelihood gives the coefficient
+\[
+ \alpha_m(t,f)=\frac{t^m+ft^{\,b-m}}{1+ft^b},\qquad 1\le m<b/2 .
+\]
+For even $b$ the middle degree vanishes on the negative flag; on the positive flag its coefficient is $t^{b/2}/(1+t^b)$. At a zero-probability endpoint flag use the one-sided continuous extension. For $x=|t|<1$,
+\[
+ |\alpha_1(t,f)-t|\le\frac{x^{b-1}(1-x^2)}{1-x^b}
+ =\frac{x^{b-1}(1+x)}{\sum_{\ell=0}^{b-1}x^\ell}\le\frac2b .
+\]
+The bound persists at both endpoints and $|\alpha_m|\le1$. Conditional on either null flag the lower degrees remain orthogonal: the flag insertion sends degree $m$ to $b-m$. For $b>4$ the first score retains its variance $a=b^{2-k}$ and fourth moment at most $3^s a^2$. With $p=k-2$, the tail squared norm, including the middle degree, is at most $2\{\binom b2^{-p}+b\binom b3^{-p}\}$ for $b\ge6$. Consequently the conditional likelihood is $1+tH_1+D_i$ with centered error satisfying
+\[
+ \E_0(D_i^2\mid f_i)\le C_s(a_i^2+a_i/b_i^2).
+\]
+For the extracted remainder $H_j$ these squared errors sum to $o(1)$ uniformly in the entire flag vector and in $|t|\le1$. At $d>0$ the conditional score sum $Z_j$ tends to $N(0,d)$ under every sequence of conditional nulls. For any $t_j\to t$ the log likelihood is $t_j Z_j-dt_j^2/2+o_P(1)$. In fact the sum of centered error terms tends to zero in quadratic mean, the sum of squared scores tends to $d$ in probability, and the largest score vanishes by the fourth-moment bound. The conditional product likelihood has squared norm tending to $e^{dt^2}$, which gives uniform integrability under the null coupling. Coupling that sum and passing to the likelihoods gives both conditional kernels, with the same Gaussian marginal for every flag vector. Compactness in $t$ upgrades the sequential likelihood bounds to uniform ones. At $d=0$ simulate directly from the conditional null. Retaining the actual flags $\Phi_j$ and averaging the kernels gives
+\[
+ \Delta_{A_1}(H_j,\Phi_j\otimes G_d)\longrightarrow0 .
+\]
+The product draws the shift and flags independently at their common $t$.
+
+\paragraph{Decision risk and directional simulation.}
+Bit flips attenuate the full array from $t$ to $ct$. In the limit product, attenuate each persistent batch in the same way, add independent Gaussian noise to one coordinate of each correlation pair after scaling by $c$, and attenuate the location shift similarly. Thus $R_c(E)\le R_1(E)\le R_c(E)+1-c$, where $R_c$ denotes minimax absolute risk for $t$ on $A_c$. Interior comparison followed by $c\uparrow1$ proves closed-risk convergence. For the dyadic prefixes $D_j=\bigotimes_{i=1}^j Q_{2^i,3}$ and their infinite extension $D_\infty$, on $A_1$ the deficiencies are $\delta(D_j,D_\infty)=1$ and $\delta(D_\infty,D_j)=0$. The first negative flag in the infinite sequence decodes arbitrarily many alternatives close to one; the prefix law is continuous there. For one escaping even weak batch the flag's positive probability ranges over $[1/2,1]$. Its optimal constant simulator uses $3/4$, giving limiting deficiency $1/4$ from the trivial experiment to the batch.
+
+\begin{supportprop}[Obstruction from a consistently estimable nuisance parameter]\label{prop:obstruction}\leavevmode\newline
+Take three bits and $j$ batches of size $j$ with singleton blocks, and call this experiment $\mathcal{E}_j$. Use the density $1+ux_1+t x_1x_2x_3$ relative to $U_0$, $|u|+|t|\le1/2$. Although $I_j(123)=1$, on $t=0$, $|u|\le1/4$, $\lim_{m\to\infty}\delta(\mathcal{E}_n,\mathcal{E}_m)=1$ for every fixed $n$. No subsequence has a fixed strong Le Cam limit on this segment or on the full simplex.
+\end{supportprop}
+Choose $K$ distinct nearby $u$'s with early laws within $\eps$ of the null. Early decoding succeeds with probability at most $1/K+\eps$. The late first-column mean from $m^2$ rows distinguishes the fixed alternatives with success tending to one. Composition gives the deficiency gap; send $K\to\infty$, $\eps\downarrow0$ and use the triangle inequality. Appendix~\ref{app:nuisance} gives the finite bound.
+
+\section{From interaction costs to query precision}\label{sec:phase}\label{sec:limits}
+For one fixed partition, put $k(\varnothing)=0$, let $m=k(S)$ and define
+\begin{equation}
+ V_{<h}=\operatorname{span}\{\chi_T:k(T)<h\},\qquad
+ \Delta_h(f)=\min_{g\in V_{<h}}\|f-g\|_\infty .\label{eq:dist}
+\end{equation}
+\begin{supportprop}[Precision window]\label{th:phase}
+If $1\le h\le m$ and $\Delta_{h+1}(f)<\eps<\Delta_h(f)$, the fewest independent size-$b$ batches giving error at most $\eps$ at confidence $0.9$ uniformly over $P$ is
+$N_b(f,\eps)=\Theta_{f,\mathcal P,\eps}(\max\{1,b^{h-2}\})$. At $\eps\ge\Delta_1(f)$ the midrange requires no observations.
+\end{supportprop}
+A best approximant in $V_{<h+1}$ leaves slack $v=\eps-\Delta_{h+1}>0$. Estimate its characters by Proposition~\ref{th:risk}; at $n$ batches their errors in mean cost at most $C_s b^{(h-2)/2}/\sqrt n$. Markov's inequality at slack $v$ gives the required upper bound. Conversely take a norm-one signed witness annihilating $V_{<h}$ with $\nu f=\Delta_h$. At $\gamma=2\eps/(\Delta_h+\eps)$ the targets in \eqref{eq:endpoints} differ by more than $2\eps$. Their accuracy intervals are disjoint, so the stipulated confidence requires $\TV\ge0.8$. Only interactions of order at least $h$ enter \eqref{eq:energy}, giving $n\ge c b^{h-2}$ and at least one batch. For the opening example the successive distances are $1/2,3/8,1/6,1/16,0$ (Appendix~\ref{app:kl}). Thus $1/8$ needs third-order information and a smaller tolerance than $1/16$ needs fourth order.
+
+For heterogeneous designs the same estimator gives, with $C_s^*=\max(1,C_1,\dots,C_s)$,
+\begin{equation}
+ \sup_P\E_P|\widehat m_g-Pf|\le\|f-g\|_\infty+
+       C_s^*\sum_{T\ne\varnothing}w_T|\widehat g(T)| .\label{eq:bias}
+\end{equation}
+Define the finite-design approximation cost
+\begin{equation}
+ \Phi_I(f)=\min_g\{\|f-g\|_\infty+\sum_{T\ne\varnothing}w_T|\widehat g(T)|\} .\label{eq:phi}
+\end{equation}
+\begin{supportprop}[Separated information]\label{th:limit}
+If each nonconstant coordinate tends to zero or infinity, let $V$ span the constant and the diverging characters. Then
+\begin{equation}
+ \lim_j R_j(f)=\lim_j\Phi_{I_j}(f)=\operatorname{dist}_\infty(f,V)=:\delta .\label{eq:plateau}
+\end{equation}
+\end{supportprop}
+Estimate a best $g\in V$ using \eqref{eq:bias}. A unit dual witness annihilating $V$ has vanishing energy, and \eqref{eq:common} gives limiting risk at least $\gamma\delta$ for each $\gamma<1$. For the program limit the witness is eventually feasible: each invisible coordinate has cap $w_T=1$ and each visible coordinate of the witness is zero. The best approximant in $V$ gives the matching upper bound. This duality is related to optimal recovery and Hellinger moduli \citep{donoho1994,donoholiu1991}. Uniform approximation can enforce matched low-order marginals \citep{bogdanov2019}, and dual tests occur in population recovery and convex mixture models \citep{population2017,pw2026}. The histogram channel here is polynomial in the row law. Mixing two point masses before pooling produces mixed batches, whereas mixing their two histogram laws gives only homogeneous batches. The path bound controls this distinction. Corollary~\ref{cor:confidence} gives the corresponding multipoint confidence bounds, including the two possible limits at a touching threshold.
+
+The constants in the finite-design equivalence of Proposition~\ref{th:unified} depend on $s$. At $N=2^{s-1}$ fully linked rows a flat-spectrum query has $\Phi_I=1$ and risk at most $N^{-1/2}$ for odd $s$. A quadratic coefficient cost can err in the opposite direction: one size-two, two-block batch has a query of cost $2^{-(s-2)/2}$ and risk at least $1/2$ (Appendix~\ref{app:pricing}). Simultaneous estimation and the resulting cell and function bounds are in Appendices~\ref{app:family}--\ref{sec:events}.
+
+\section{Three designs for one query}
+\begin{supportprop}[A finite pilot on a visible-moment fiber]\label{th:fiber}
+Add an independent finite pilot with complete outcome $y\in\mathcal Y$ of law $q_P$ to a separated background as in Proposition~\ref{th:limit}. Let $v(P)$ collect the diverging moments, let $K$ be their attainable set, and set $J=[\min f,\max f]$. Then
+\begin{equation}
+ \lim_j R_{\mathrm{pilot+background}}(f)=
+ \sup_{v\in K}\min_{a\in J^{\mathcal Y}}\max_{P:v(P)=v}
+        \sum_{y\in\mathcal Y} q_P(y)|a_y-Pf| .\label{eq:fiber}
+\end{equation}
+\end{supportprop}
+The background consistently estimates $v(P)$. Optimize the pilot actions over slightly enlarged fibers on a finite net, then use compactness. For the converse smooth each law in one fiber by the same uniform component. Equation~\eqref{eq:energy} makes the background laws interchangeable within that fiber. Average over this common background and remove the smoothing (Appendix~\ref{app:fiber}).
+
+\begin{supportcor}[Matched information for four-bit AND]\label{th:separation}
+For the last three designs of Table~\ref{tab:regimes}, all 14 nonconstant proper coordinates diverge and the top information tends to one. Their unrestricted limiting AND risks satisfy
+\[
+ R_{\mathrm{diffuse}}=\frac{r(1)}{16}<\frac{37}{1200}<\frac1{32}
+ =R_{\mathrm{row}}<\frac{27}{832}<\frac{r_B}{16}\le R_{\mathrm{pair}}.
+\]
+\end{supportcor}
+Every proper set meets at most two blocks in at least one of the two diffuse protocols. Proposition~\ref{th:risk} and Theorem~\ref{th:A} therefore give the first value. In either pilot design the known proper moments leave an offset plus $\theta/16$ for AND. The zero-proper-moment fiber gives a lower bound in \eqref{eq:fiber}. On the complete row, reporting half its parity sign has worst risk $1/2$ on every fiber. Indeed, if $Y$ is the parity sign with $\E Y=\theta$, direct averaging of $|Y/2-\theta|$ gives $1/2-\theta^2$ for $|\theta|\le1/2$ and $|\theta|/2$ otherwise. The prior masses $(1/4,1/2,1/4)$ at $(-1,0,1)$ attain that risk on the pure fiber. For the two-block pilot a four-point prior on its full tables gives $27/52$. On the pure fiber a sign flip fixing a tied column forces the equivariant action there to be zero. Otherwise the action is $az$ for the product $z$ of the two constant signs; that outcome has probability $(1+z\theta)^2/8$. Equalizing the interior and endpoint maxima gives $r_B=3(u^{-1}-u)/4$, where $u$ is the unique positive root of $u^4+12u^2+4u-9=0$ (Appendix~\ref{app:three}). This exact fiber value strengthens the unrestricted lower bound. The unrestricted value for the size-two pilot remains open. Alternating the pilots preserves all limiting coordinates and gives nonconvergent unrestricted risk.
+
+\paragraph{A rational certificate for the strict gap.}
+Bounded-location minimax rules under absolute loss have a distinct decision theory \citep{eichenauer1992}. Here one simple rule separates the designs. At unit information clip $3Z/5$ to $[-1,1]$. By symmetry take $0\le t\le1$. Write $X\sim N(0,1)$, $q=2/3$, $B=5/3$. Clipping only above bounds risk by $3F(t)/5$ for $F(t)=\E|X-qt|-\E(X+t-B)_+$. The normal density $\phi$ and cdf $\Phi$ give
+\[
+ F''(t)=2q^2\phi(qt)-\phi(B-t),\qquad F'(1)=(1+2q)\Phi(q)-1-q>0 .
+\]
+Indeed $\Phi(q)-1/2\ge\phi(0)(q-q^3/6)>3/14$. The ratio $\phi(B-t)/\phi(qt)$ increases, so $F'$ first increases then decreases, allowing an empty phase. Since $F'(1)>0$, $F$ attains its maximum at an endpoint. At zero the risk bound is below $12/25$. At one, $F(1)=\E(q-X)_+\le q/2+\phi(0)(1+q^2/2)$. Using $3/8<\phi(0)<2/5$ thus gives
+\[
+ r(1)<\frac35\left\{\frac13+\frac25\left(1+\frac29\right)\right\}
+ =\frac{37}{75}.
+\]
+As a numerical supplement, Appendix~\ref{app:three} certifies
+\[
+ 0.4761123\le r(1)\le 0.4761133 .
+\] The rational inequality above suffices for the strict ordering.
+
+\paragraph{Other aggregate observations.}
+Collective graphical models use population counts for inference on sufficient statistics \citep{sheldon2011,sheldon2013,bernstein2016}. With two active blocks, taking $x=Y_1$, $y=(1+Y_2)/2$ and loss $(1+x(2y-1))/2$ embeds parity in learning from label proportions. Risk debiasing and excess-risk bounds have been studied in that setting \citep{easy2023,li24b,busafekete25a}. \citet[Lemma~3.1]{applebaum26a} give a population-centered estimator with a bag-size-independent variance bound. \citet{ma2026} match moments of bag counts under conditional independence assumptions. For weakly supervised learning, a fixed-order loss is a statistical query whose expectation must be recovered from aggregates. Cumulant kernels recover interactions across unlinked blocks with unknown means, while the boundary flags in Section~\ref{sec:bounded} describe an irregular experiment even for one parity. For experimental design, the four-bit example shows that at equal limiting Fisher information the choice of which blocks to link changes the worst-case error.
+
+\paragraph{Scope.}
+Fixed support allows arbitrary dependence within a row, changing partitions and unequal batch sizes. The finite-design constants and number of subset moments grow with support size. Adaptive partitions and general equalities $\eps=\Delta_h(f)$ remain open. A joint query at bounded information may depend on persistent observations, and a free marginal can prevent strong convergence even on a compact interior segment.
+
+\clearpage
+\bibliography{references}
+\clearpage
+\appendix
+\section{The complete experiment and testing}\label{app:lower}
+
+For a finite design $\mathcal D=(\mathcal P_\ell,b_\ell,n_\ell)_\ell$, index $\ell$ groups batches of the same partition and size, with multiplicity $n_\ell$. For every cell $u$ of every block $B$ the observation is $H_B(u)=\sum_r\1\{X_{r,B}=u\}$. Marginalizing these tables gives the experiment on the query support. Conversely, fixing all outside bits to constants reconstructs the full tables on this submodel, so the unrestricted minimax risks coincide. We write $R(S)=R_{\mathcal D}(\chi_S)$, $\mu_S=P\chi_S$ and
+\begin{equation}
+ I(T)=\sum_\ell n_\ell b_\ell^{2-k_\ell(T)},\qquad w_T=\min(1,I(T)^{-1/2}).\label{eq:info}
+\end{equation}
+
+\subsection{Support conventions and the conditional channel}
+For probability masses \(Q,R\) on a finite space, if some \(Q(x)>0=R(x)\), set \(D(Q\|R)=\chi^2(Q\|R)=+\infty\). Otherwise put
+\[
+ D(Q\|R)=\sum_{Q(x)>0}Q(x)\log\frac{Q(x)}{R(x)},\qquad
+ \chi^2(Q\|R)=\sum_{R(x)>0}\frac{(Q(x)-R(x))^2}{R(x)} .
+\]
+Common zero masses contribute zero to both sums. A point of zero \(Q\)-mass and positive \(R\)-mass contributes \(R(x)\) to the second sum. All feasible releases have positive mass under \(Q_0\). This allows \(\theta=\pm1\) in the likelihood identity.
+
+For a touched block \(B_a\), choose one pivot \(i_a\in B_a\cap S\). Let \(V\) consist of all row bits except these \(k\) pivots. The map \(x\mapsto(y,v)\) is bijective: recover \(x_{i_a}=y_a\prod_{i\in (B_a\cap S)\setminus\{i_a\}}v_i\). Hence
+\[
+ P_{S,\theta}(Y=y,V=v)=2^{-k}(1+\theta\textstyle\prod_a y_a)\,2^{-(d-k)}.
+\]
+Given any feasible \(y\), all residual bits are independent fair signs. This assertion tensors across rows. Let \(N_a^\pm=(b\pm W_a)/2\). Conditional on the ordered parity columns, positive rows in block \(a\) occupy its \(2^{|B_a|-1}\) positive cells independently and uniformly, as do negative rows in its negative cells. The two resulting multinomial count vectors are conditionally independent, because they use disjoint rows. Untouched blocks have uniform multinomial counts with \(b\) trials and \(2^{|B|}\) cells. All these draws are independent across blocks, using disjoint residual bits. Their law depends on the ordered parity columns only through \(N\). Averaging over the orders given \(N\) yields the same conditional channel \(K(H\mid N)\) for all \(\theta\). Conversely \(H\) determines \(N\) by summation. Sufficiency here concerns this one-parameter family.
+
+\subsection{Proof of Proposition~\ref{th:lik}}
+For any reachable \(h\), sum the ordered-row likelihood \(L=\prod_t(1+\theta\prod_aY_{ta})\) over the preimage of \(h\) with the null mass on arrays. Dividing by \(Q_0(h)>0\) gives \(Q_\theta(h)/Q_0(h)=\E_0[L\mid H=h]\). Under the null the ordered arrays in distinct blocks are independent. Both the joint mass and the probability of \(H=h\) factor over the blocks. Conditioning preserves this product, with each block uniformly ordered over its multiset. Repeated symbols cause no change, because every ordering arises from the same number of permutations of labeled copies. For \(T\subseteq[b]\) of size \(j\), the labels placed in \(T\) form a uniform \(j\)-subset, hence
+\[
+ \E_0\!\left[\prod_{t\in T}Y_{ta}\,\middle|\,H\right]=U_{aj},\qquad
+ \binom{b}{j} U_{aj}=[z^j](1+z)^{N_a^+}(1-z)^{N_a^-}.
+\]
+The last equality multiplies one factor \(1+zY_{ta}\) for each sign. Expanding \(L\) before conditioning and collecting equal-size row subsets proves \eqref{eq:lr}.
+
+For one block,
+\[
+ \E_0 U_{aj}U_{at}=\frac{1}{\binom{b}{j} \binom{b}{t}}
+ \sum_{\substack{|A|=j\\ |B|=t}}\E_0\prod_{v\in A\triangle B}Y_{va}
+ =\frac{\1_{\{j=t\}}}{\binom{b}{j}}.
+\]
+Only \(A=B\) remains. In the square of \eqref{eq:lr} minus its constant term, factor the expectation across blocks and apply this identity. Equivalently, square \(L_H-1\), where \(L_H=dQ_\theta/dQ_0\). The \(j\)th diagonal contribution then equals \(\theta^{2j}\binom{b}{j}^2\binom{b}{j}^{-k}\), giving \eqref{eq:chi}.
+
+Concavity of the logarithm gives \(D=\E_\theta\log L_H\le\log\E_\theta L_H=\log(1+\chi^2)\), with the expectation of the log restricted to positive \(Q_\theta\)-mass. Put \(x=\theta^2\le1/4\). If \(k=1\), use \(b\log(1+x)\le bx\). If \(k\ge2\), write \(p=k-2\). For \(1\le j<b\), unimodality and symmetry of the binomial coefficients give \(\binom{b}{j}\ge b\). The interior terms sum to at most \(b^{-p}x/(1-x)\). For \(x>0\),
+\[
+ \frac{x^b}{x b^{-p}}\le 4b^p4^{-b}\le4p!,
+\]
+since \(b^p/p!\le e^b\le4^b\). When \(b=1\) the interior sum is empty. If \(x=0\) both divergences vanish. Finally \(\log(1+\chi^2)\le\chi^2\) in the \(k\ge2\) case yields \(A_s\) since \(p\le\max(s-2,0)\).
+
+For $b=2$, set $D_a=Y_{1a}Y_{2a}$. Both this sign and $W_a$ are readable. The two nonconstant terms in the likelihood are $2\theta\prod_a(W_a/2)$ and $\theta^2\prod_a D_a$. Their squared norms sum to $2^{2-k}\theta^2+\theta^4$. If both signs appear in a block the linear term vanishes, while the quadratic term still changes the likelihood.
+
+\subsection{From divergence to absolute risk}\label{app:test}
+Let \(Q,R\) be two laws and \(V=\tfrac12\sum_x|Q(x)-R(x)|\). The event $E=\{Q\ge R\}$ attains this distance. Every test, including a randomized one, has sum of errors at least \(\sum_x\min(Q(x),R(x))=1-V\) by minimizing the weighted contribution at each point. To see \(D(Q\|R)\ge2V^2\), combine cells within \(E,E^c\) by convexity of \(u\log u\); this gives binary divergence \(d(p\|q)\) at \(p=Q(E)\), \(q=R(E)\). For \(0<q<1\), the value and first derivative at \(p=q\) vanish and the second derivative \(1/[p(1-p)]\) is at least four. Integration twice and continuity at the endpoints give the claim. The remaining degenerate cases follow directly from the support conventions.
+
+The log likelihood for all independent batches adds, so taking expectations gives total divergence at most \(A_s\theta^2\sum_\ell n_\ell b_\ell^{2-k_\ell}\). With $I=I(S)$ and $\theta=\min(1,I^{-1/2})/(2\sqrt{A_s})$ this is at most \(1/4\), hence \(V\le1/\sqrt8<1/2\). If two target values are distance \(\Delta\) apart, the closest-center decoder on a wrong decision has loss at least \(\Delta/2\). The maximum of the two risks is at least their average, hence at least \(\Delta(1-V)/4\). With \(\Delta=\theta\), this is at least \(\rad/(16\sqrt{A_s})\). Adding an independent random seed to the observation leaves total variation and KL unchanged. When \(I=0\), use the same fixed separation and \(V=0\).
+
+\section{Weighted kernels and the heterogeneous upper bound}\label{app:upper}
+
+
+For the notation of the kernel, order the active pieces of $S$ by least field and set
+\begin{equation}
+ W_h=\sum_u H_{B_h}(u)\chi_{B_h\cap S}(u),\qquad
+       \prod_{h=1}^kY_h=\chi_S(X).\label{eq:sums}
+\end{equation}
+\subsection{Analytic justification of moment inversion}
+For bounded labeled variables \(X_i\), write \(M(t)=\E\exp(\sum_i t_iX_i)\). On each bounded complex polydisc its exponential series is absolutely dominated by \(\exp(\sum_i|t_i|\|X_i\|_\infty)\), uniformly using the radii. The expectation is analytic by termwise integration. Moreover
+\[
+ |M(t)-1|\le\exp\!\Big(\sum_i|t_i|\|X_i\|_\infty\Big)-1<1
+\]
+on a sufficiently small neighborhood of zero. The convergent logarithm series there defines \(\log M\) with value zero at zero. Let \(\kappa_A\) be the mixed derivative of \(\log M\) once in each label of \(A\), evaluated at zero. Even repeated variables receive distinct labels. Write \(m(A)=\E\prod_{i\in A}X_i\). Extract the squarefree monomial on \(A\) from \(\sum_{v\ge1}(-1)^{v-1}(M-1)^v/v\). An unordered \(v\)-block partition has \(v!\) orderings, so
+\[
+ \kappa_A=\sum_{\pi\in\Pi(A)}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{D\in\pi}m(D).
+\]
+Conversely \(M=\exp(\log M)\) and the \(v!\) orderings cancel the denominator of its \(v\)th term, proving \eqref{eq:invert}. Both extractions require only finitely many coefficients. Independent sums multiply MGFs, so cumulants add, including for singletons. Scalar multiplication in coordinate \(i\) substitutes \(c_i t_i\) and multiplies that coordinate's factor in the derivative.
+
+
+\paragraph{Unequal batches.}
+Fix a type, meaning the partition induced on $S$. Within this type, each batch observes sums of independent copies of the same row vector $Y$. Write $\Pi(D)$ for the partitions of a label set $D$. For the mixed cumulants $\kappa_A$ of $Y$,
+\begin{equation}
+ \E\prod_{i\in D}Y_i=\sum_{\pi\in\Pi(D)}\prod_{A\in\pi}\kappa_A(Y).
+ \label{eq:invert}
+\end{equation}
+Take $h$ selected coordinates in a fixed order. A singleton uses its batch mean $K=W/b$. For $h\ge2$ take $h$ distinct batches, labeled $0,\ldots,h-1$, of positive sizes $b_g$. Set
+\begin{align}
+ z_g&=\exp(2\pi\mathrm{i}g/h),\qquad u=\frac{\sum_g b_gz_g}{\sum_g b_g},\qquad
+ Z_i=\sum_g c_i(g)W_i^{(g)},\nonumber\\
+ c_i(g)&=z_g-u\ (i<h),\qquad c_h(g)=z_g/b_g,\qquad
+ K=\frac1h\operatorname{Re}\!\left(\prod_{i=1}^h Z_i\right).
+ \label{eq:kernel}
+\end{align}
+
+\begin{supportlem}[Heterogeneous Good kernel]\label{lem:contrast}
+For arbitrary positive sizes, $\E K=\kappa_{[h]}(Y)$. For $h=2$, $\E K^2\le3$ at every size ratio. For $h\ge3$ and $B\le b_g<2B$,
+\begin{equation}
+ \E K^2\le H_h B^{h-2},\qquad
+ H_h=2^h h!\,h^{h-2}/a_h,\qquad a_h=4^{-h}\binom{2h}{h}.
+ \label{eq:momentbound}
+\end{equation}
+For $h=1$, $\E K^2\le1$ and $\Var K\le1/b$.
+\end{supportlem}
+\subsection{Proof of Lemma~\ref{lem:contrast} and the group variance}
+For any nonempty label set $A$, independence of rows gives
+\[
+ \kappa_A(Z)=\kappa_A(Y)\sum_g b_g\prod_{i\in A}c_i(g).
+\]
+This follows by taking mixed derivatives of the logarithm of the product of the row moment generating functions, as above, with complex arguments. All columns have $\sum_g b_gc_i(g)=0$. For $h\in A$, expansion gives
+\[
+ \sum_{j=0}^{|A|-1}\binom{|A|-1}{j}(-u)^{|A|-1-j}
+            \sum_{g=0}^{h-1} z_g^{j+1}=h\,\1_{\{|A|=h\}}.
+\]
+Only the one-block partition of $[h]$ contributes to the product moment, with coefficient $h$. No value of a row mean enters the construction. For a singleton, the mean of $b$ signs has second moment at most one and variance $(1-(\E Y)^2)/b$.
+
+For $h\ge3$, fix a direction $\phi$ and put $v_g=\operatorname{Re}(e^{-\mathrm i\phi}z_g)$. The identity $2\cos^2\theta=1+\cos(2\theta)$ and $\sum_g z_g^2=0$ give $\sum_gv_g^2=h/2$. In a regular column the real weights are $w_g=v_g-\sum_j b_jv_j/\sum_j b_j$. In the special column they are $w_g=v_g/b_g$. The projected sum is exactly $\sum_{g,t}w_g(Y_{ti}^{(g)}-\E Y_i)$. Write $T=\sum_g b_g w_g^2$. Centering decreases weighted squared length, so the regular proxy is at most $hB$; the special proxy is at most $h/(2B)$. Hoeffding's lemma gives $\E e^{\lambda X}\le e^{\lambda^2 T/2}$ for this real sum $X$. Optimize in $\lambda$ for each tail and integrate:
+\[
+ \E |X|^{2h}\le4h\int_0^\infty v^{2h-1}e^{-v^2/(2T)}\,dv
+ =2^{h+1}h!\,T^h .
+\]
+For $T=0$ the sum vanishes. Expanding $\cos^{2h}\phi$ in exponentials shows that its circular average is $a_h$. Consequently the average of $|\operatorname{Re}(e^{-\mathrm i\phi}Z_i)|^{2h}$ at fixed $Z_i$ is $a_h|Z_i|^{2h}$. Taking expectations and then using H\"older, with $T_i^*$ the above direction-independent bounds, gives
+\[
+ \E K^2\le h^{-2}\prod_i(\E |Z_i|^{2h})^{1/h}
+ \le\frac{2^{h+1}h!}{a_h h^2}(hB)^{h-1}\frac{h}{2B}.
+\]
+This equals \eqref{eq:momentbound}. The dependence among columns in one row is arbitrary.
+
+At $h=2$, $u=(a-b)/(a+b)$. Direct substitution gives $Z_1=2ab(A_1-C_1)/(a+b)$ and $Z_2=A_2-C_2$. Their product divided by two gives the covariance kernel in Section~\ref{sec:lik}, where $A,C$ denote the two column-mean vectors. For a centered real column with rowwise weights $w_j$, write $t=\sum_j w_j^2$ and $\mu=\E Y$. Expanding independent centered signs, singles vanish and pairs give three pairings. Using $\E(Y-\mu)^2=1-\mu^2$ and $\E(Y-\mu)^4=1+2\mu^2-3\mu^4$ gives
+\[
+ \E Z^4=3(1-\mu^2)^2t^2+
+        2(1-\mu^2)(3\mu^2-1)\sum_j w_j^4 .
+\]
+When the second term is nonpositive this is at most $3t^2$. Otherwise $\sum w_j^4\le t^2$ gives at most $(1-\mu^2)(1+3\mu^2)t^2\le(4/3)t^2$. Hence $\E K^2\le 3t_1t_2/4=3$, including at every imbalance. The product of the two singleton means in the other partition is $A_1C_2$, an independent-product estimator of $\E Y_1\E Y_2$.
+
+For the unbalanced example let $h=3$ and use roots $(1,z,z^2)$ in batches $(1,B,B)$. The regular columns have second moments $(\E|Z_i|^2,\E Z_i^2)=(t,v)$, with $t=3B(B+2)/(1+2B)$, $v=3B(1-B)/(1+2B)$. Indeed the uncentered weighted sums have total weight $1+2B$, first root moment $1-B$ and second root moment $1-B$. Centering subtracts $(1-B)^2/(1+2B)$ from the corresponding second moments. For the special column the pair is $(1+2/B,1-1/B)$. Independence of the fair columns and $2(\operatorname{Re}z)^2=|z|^2+\operatorname{Re} z^2$ give
+\[
+ \Var K=\big[t^2(1+2/B)+v^2(1-1/B)\big]/18\sim B^2/4 .
+\]
+
+For \eqref{eq:raw} the schedule resets between partitions. Within each partition every block $D$ receives a disjoint interval, hence the expectations and second moments of its factors multiply. With $z=\sum_{D:|D|\ge2}(|D|-2)$ one has $z\le k-2$ for $k\ge2$, including the all-singleton partition. The $L^2$ norm of that product is bounded by $B^{z/2}\prod_D\sqrt{H_{|D|}}$. Summing these norms over partitions and squaring proves \eqref{eq:groupbound}. To evaluate the same statistic with fewer operations, define $V(\varnothing)=1$ and
+\[
+ V(A)=\sum_{\min A\in D\subseteq A}K_D^{[k-|A|+1,\,k-|A|+|D|]}\,V(A\setminus D).
+\]
+Here the superscript gives the contiguous interval of available batches. Induction on $|A|$ counts each canonical partition exactly once. The number of transitions is $\sum_{j=1}^k\binom kj2^{j-1}=(3^k-1)/2$, with at most $O(k^2)$ operations per kernel, and $2^k$ states.
+\paragraph{From cumulants to the requested moment.}
+Use $m_k=k$ batches of the same induced type. For each partition $\pi$ of $[k]$, order its blocks by least label and assign consecutive, disjoint sets of $|D|$ batches to the factors $K_D^{(\pi)}$. Reset the schedule for each $\pi$. Independence within each product gives
+\begin{equation}
+ U=\sum_{\pi\in\Pi([k])}\prod_{D\in\pi}K_D^{(\pi)},\qquad \E U=\mu_S.\label{eq:raw}
+\end{equation}
+Set $H_1=1$, $H_2=3$. For $k\ge2$, nonsingleton exponents sum to at most $k-2$ in each partition. The $L^2$ triangle inequality gives
+\begin{equation}
+ \Var U\le F_k B^{k-2},\qquad
+ F_k=\left\lceil\left(\sum_{\pi\in\Pi([k])}\prod_{D\in\pi}\sqrt{H_{|D|}}\right)^2\right\rceil .\label{eq:groupbound}
+\end{equation}
+Take $B=1$ for pairs and the dyadic lower endpoint for $k\ge3$.
+
+\subsection{Accounting for incomplete groups}\label{sec:account}
+
+Process batches in a fixed order. For one-block batches keep the individual mean with precision $p=b$. For two blocks pair within type at any sizes and use $p=1/F_2$. For $k\ge3$, bucket by the induced partition and $\lfloor\log_2 b\rfloor$, retaining consecutive groups of $k$ with $p=B^{2-k}/F_k$ at lower endpoint $B$. In all cases the variance is at most $1/p$.
+
+Put $J=\sum p$ and $D_s=\max(\{1\}\cup\{kF_k:2\le k\le s\})$. Each retained group's contribution to $I$ is at most $D_s p$. Each two-block type discards at most one batch. Each higher-order type discards at most $k-1$ per scale $2^j$, of information at most $2^{-(k-2)j}$ each. Counting the distinct induced types by Stirling numbers and summing the geometric series gives
+
+\begin{align}
+ I&\le D_s J+E_s,\qquad E_s=\sum_{k=2}^s \genfrac{\{} {\}}{0pt}{}{s}{k}e_k,\nonumber\\
+ e_2&=1,\qquad e_k=\frac{m_k-1}{1-2^{2-k}}\quad(k\ge3).
+ \label{eq:loss}
+\end{align}
+Only partitions of the queried fields enter this count. The additive term is necessary: with one three-block batch at each size $2^j$, $0\le j<L$, no group closes but $I=2(1-2^{-L})$.
+
+Set $\tau_s=\max(1,2E_s)$. If $I>\tau_s$, then $J\ge I/(2D_s)>0$. Estimate by the precision-weighted mean $\sum pU/J$ projected onto $[-1,1]$. The unprojected mean is unbiased and has variance at most $1/J$. When $I\le\tau_s$, report zero. The two bounds give $C_s=\max(\sqrt{2D_s},\sqrt{\tau_s})$ in Proposition~\ref{th:risk}.
+
+With one batch at each size $1,\ldots,L$, information grows linearly for two blocks, logarithmically for three, and stays bounded at higher orders (Appendix~\ref{app:upper}).
+\paragraph{Explicit constants.}
+The fourth-order shapes have multiplicities $1,6,3,4,1$. With $H_3=2304/5$ and $H_4=786432/35$ one obtains
+\[
+ F_4=\left\lceil(1+6\sqrt3+9+4\sqrt{2304/5}+\sqrt{786432/35})^2\right\rceil=65616.
+\]
+Similarly $F_2=8$, $F_3=766$, $D_4=262464$, $E_4=35$ and $408\Gamma_4=107085312$. For comparison, a sign-kernel baseline with $2^{h-1}$ batches gives the sufficient fourth-order threshold $19712520000$; the verifier records the constants for both calculations.
+For the growth bound, $a_j\ge1/(2j+1)$ by the binomial sum. Hence $\log H_j=O(j\log(2j))$, and $\prod_D H_{|D|}\le\exp(O(k\log(2k)))$ for each partition. At most $k^k$ partitions occur. This gives the same growth bound for $F_k$ and $D_k$; also $e_k\le 2k$ for $k\ge3$, giving it for $E_k$. For the KL comparison in Proposition~\ref{th:lik} take $k=r$, $\theta=1/2$. The product of all $b$ row parities is visible by multiplying local signs over every row in each touched block. Under the alternative its mean is $\theta^b$ and under the null it is zero. Binary testing and data processing give $D\ge\theta^{2b}/2$. Thus the least uniform KL coefficient is at least $b^{r-2}4^{1-b}/2$. Taking $b$ a positive integer nearest $(r-2)/\log4$ and using the factorial upper bound in Proposition~\ref{th:lik} gives logarithmic growth $\Theta(r\log r)$ as $r\to\infty$.
+
+\paragraph{Fragmentation without repeated sizes.}
+With a single type and one batch of each size $1,\ldots,L$, two blocks give $I=L$, three give $I=\sum_{b=1}^L1/b$, and four or more give a bounded information sum. Proposition~\ref{th:risk} thus distinguishes parametric, logarithmic and nonvanishing risk as a function of $L$ using the same total number of rows. Group membership requires the actual induced partition. If $X_1=X_3=1$ and $X_2$ is fair, types $1|23$ and $12|3$ have opposite column orderings $(1,X_2)$ and $(X_2,1)$. Forcing their two size-four batches into the pair formula gives mean $-1$ rather than the target zero.
+
+\subsection{Single-batch obstruction}\label{app:single}
+Two singleton fields in one batch reveal only their positive counts \(C,D\). If there were an estimator unbiased for \(\E[XY]\) under every row law, conditional expectation over its own randomness yields a function \(g(C,D)\) with that property. For independent Bernoulli positive probabilities \(p,q\in(0,1)\), \(g_0=(2C/b-1)(2D/b-1)\) already has the correct expectation. Divide the zero expectation of \(g-g_0\) by \((1-p)^b(1-q)^b\). The result is
+\[
+ \sum_{c,d=0}^b (g-g_0)(c,d)\binom bc\binom bd
+ \left(\frac{p}{1-p}\right)^c\left(\frac{q}{1-q}\right)^d=0 .
+\]
+A polynomial vanishing on the positive quadrant has every coefficient zero (fix one variable, then the other), so \(g=g_0\). Now take \(Y=X\) a fair sign. The expectation of \(g_0=(2C/b-1)^2\) is \(1/b\), while \(\E XY=1\). This contradicts unbiasedness for \(b>1\). For covariance, the zero function on all product laws similarly forces \(g=0\), which fails for the same correlated law.
+
+\section{Simultaneous estimation and query reductions}\label{app:family}
+Let $I_{(1)}\le\cdots\le I_{(M)}$ rank the informations of $M\ge1$ distinct nonempty supports of size at most $r$ in a known design. The empty character is known exactly. For $0<\eps\le1/8$ require
+\begin{equation}
+ \inf_P\Prob_P\!\left(\max_{S\in\cQ}|\widehat\mu_S-\mu_S|\le\eps\right)\ge0.9,
+ \qquad \cQ=\{S_1,\ldots,S_M\}.\label{eq:success}
+\end{equation}
+
+\begin{supportprop}[Simultaneous estimation by information rank]\label{th:family}
+Any estimator satisfying \eqref{eq:success} requires \(I_{(1)}>0\) and
+\(\eps^2 I_{(j)}\ge c_r\log(2j)\) for every \(1\le j\le M\), with \(c_r=1/(160A_r)\).
+Conversely \(\eps^2 I_{(j)}\ge C_r^{\mathrm{sim}}\log(2j)\) at every rank suffices for the estimator below, with
+\[
+ \Gamma_r=\max_{1\le s\le r}\{1,D_s,E_s\},\qquad C_r^{\mathrm{sim}}=408\Gamma_r .
+\]
+The constants are uniform in the design.
+\end{supportprop}
+
+\paragraph{Proof.}
+Use the uniform null and the $j$ least-informed parity alternatives at amplitude $4\eps$. Their target vectors have disjoint closed $\eps$-balls. Proposition~\ref{th:lik} bounds each KL to the null by $16A_r\eps^2 I_{(j)}$. Decoding with error at most $0.1$ gives the lower bound by Pinsker at $j=1$ and Fano at $j\ge2$.
+
+If one-block batches supply at least half a query's information, average their readable parities. Otherwise pack Proposition~\ref{th:risk} groups up to precision $16/\eps^2$ and take the median of the independent averages. Chebyshev bounds each average's failure by $1/16$. The accounting in \eqref{eq:loss} gives overall failure at most $4\exp[-\eps^2 I(S)/(68\Gamma_r)]$, summable over ranks at the stated threshold. Appendix~\ref{app:rank} gives the constants and a three-field family for which ranking saves a factor of $\log M$. Corollaries~\ref{cor:cells} and~\ref{cor:functions} extend the criterion to cells and functions.
+\subsection{Confidence amplification and rank tests}\label{app:rank}
+
+\paragraph{An estimator with an exponential tail.}
+For a fixed \(S\), write \(I=I(S)\) and let \(R_1\) be the total number of rows in batches meeting \(S\) in one block. These batches contribute exactly \(R_1\) to \(I\). Return zero if \(I=0\). If \(R_1\ge I/2>0\), average all \(R_1\) readable row parities. Hoeffding bounds its failure probability by \(2e^{-\eps^2 R_1/2}\le2e^{-\eps^2 I/4}\).
+
+Otherwise apply Section~\ref{sec:account} to the multiblock batches alone. Their disjoint groups give unbiased \(U_g\), variances at most \(1/p_g\), and \(0<p_g\le1\). With \(J=\sum_g p_g\), \eqref{eq:loss} gives \(I/2<I-R_1\le D_sJ+E_s\le\Gamma_r(J+1)\). Set \(u=16/\eps^2\ge1024\). In a deterministic order, pack consecutive groups into a macro-group, closing it when its accumulated precision first reaches \(u\). Discard the trailing precision below \(u\). Every completed macro-group has precision \(u\le w<u+1\). If \(K_S\) such groups close, then \(J<K_S(u+1)+u\), whence
+\begin{equation}
+ K_S\ge\frac{J}{u+1}-1\ge\frac{\eps^2 J}{17}-1
+       \ge\frac{\eps^2 I}{34\Gamma_r}-2 .
+ \label{eq:bins}
+\end{equation}
+In a completed group take the precision-weighted mean. By independence its variance is at most $1/w$, and Chebyshev gives failure probability at most $1/16$. Take the lower median of these independent averages, or zero if none close. Median failure for \(K_S>0\) needs at least \(\lceil K_S/2\rceil\) failures. Independence and a union bound over their locations give \(2^{K_S}(1/16)^{K_S/2}=2^{-K_S}\); the same bound is one for \(K_S=0\).
+Thus \eqref{eq:bins}, \(\log2\ge1/2\), and the readable-row bound give in all cases
+\begin{equation}
+ \Prob_P(|\widehat\mu_S-\mu_S|>\eps)
+ \le 4\exp[-\eps^2 I(S)/(68\Gamma_r)] .
+ \label{eq:ranktail}
+\end{equation}
+Reuse the same releases for every support. At the stated sufficient threshold the sum of these probabilities is at most
+\(4\,2^{-6}\sum_{j\ge1}j^{-6}\le4\,2^{-6}(1+\int_1^\infty x^{-6}\,dx)=3/40<0.1\).
+
+
+On nonempty supports \(\E_{P_{S,\theta}}\chi_T=\theta\E_0\chi_{S\triangle T}=\theta\mathbf1_{S=T}\).
+Take a uniform index \(V\) among the \(j+1\) laws and let \(Z\) contain the log and any independent random seed. If \(Q_v\) is its law and \(\overline Q\) the mixture, adding and subtracting the mixture log density gives
+\[
+ (j+1)^{-1}\sum_{v=0}^j D(Q_v\|Q_0)
+ =\operatorname{MI}(V;Z)+D(\overline Q\|Q_0)\ge\operatorname{MI}(V;Z).
+\]
+The left side is at most $d_j=16A_r\eps^2 I_{(j)}$ since the independent seed adds zero divergence. The decoder makes an error with probability at most \(0.1\). Given \(Z\) and a correct decision the index is known, and on error at most \(j\) indices remain. The entropy chain rule applied to the error indicator gives \(H(V\mid Z)\le\log2+0.1\log j\). Therefore \(d_j\ge0.9\log(j+1)-\log2\). When \(j\ge2\), \(0.7\log(j+1)\ge0.7\log3>\log2\), while \(\log(2j)\le2\log(j+1)\). This proves the claimed tenth-log bound. At \(j=1\), Appendix~\ref{app:test} gives \(d_1\ge2(4/5)^2>\log(2)/10\) from the sum of the testing errors. In particular an all-zero design cannot satisfy \eqref{eq:success}.
+
+For \eqref{eq:bins}, the precision just before the last addition is strictly below \(u\), and the last addition is at most one. This proves the strict upper endpoint even if a macro-group hits \(u\) exactly. From \(u+1=(16+\eps^2)/\eps^2\le17/\eps^2\), \(J\ge0\) and \(J\ge I/(2\Gamma_r)-1\), the losses in passing to the last expression are bounded by \(1+\eps^2/17\le2\). For the lower median with even group count, at least half the entries must be outside the good interval for the median to miss. With odd count at least half rounded up must miss. These facts cover ties, leftover groups, and designs too small to close a group. The single-query tail bound then includes the case \(I=0\) with its trivial probability bound.
+
+\paragraph{Fixed-protocol specialization.}
+For \(n\) batches with one partition and size \(b\), put \(N_h=|\{S\in\cQ:k(S)=h\}|\) and \(\Lambda(\cQ)=\max_{h:N_h>0}b^{h-2}\log(2N_h)\).
+Order the layers by decreasing \(h\), which sorts \(I(S)=nb^{2-h}\) even when \(b=1\). The last rank of a nonempty layer is \(m(h)=\sum_{u\ge h}N_u\). This rank imposes the strongest condition within that layer. For \(v\ge h\) maximizing \(N_v\), \(N_h\le m(h)\le rN_v\) and \(b^{h-2}\le b^{v-2}\). Consequently
+\[
+ \Lambda(\cQ)\le\max_{h:N_h>0} b^{h-2}\log(2m(h))
+ \le(1+\log_2 r)\Lambda(\cQ).
+\]
+Taking the ceiling of the sufficient real-valued batch threshold costs at most one extra batch. Together with \(I_{(1)}>0\) in the lower bound this gives the least successful batch count
+\begin{equation}
+ n_\star(\cQ,\eps)=\Theta_r\!\left(\max\{1,\eps^{-2}\Lambda(\cQ)\}\right).
+ \label{eq:family}
+\end{equation}
+One three-block query contributes \(b\log2\) to the maximum. A layer of \(N_1\) one-block queries contributes \(b^{-1}\log(2N_1)\). The many inexpensive queries add no logarithmic penalty to the expensive one. For heterogeneous arrival sequences the criterion evaluates each fixed prefix. An individual batch can cause an arbitrarily large information jump.
+
+
+\paragraph{A strict separation with only three-field queries.}
+For $t\ge2$ an integer, put $M=2^t$, $b=t$. Partition $3(M-1)$ fields into disjoint triples $B_1,\ldots,B_{M-1}$. Request the parity of every triple $B_i$ and one more triple using one field from each of the first three blocks. Each observed table has eight cells. On the same $n$ batches, the sorted information is $n/t$ for the crossing triple and $nt$ for each of the other $M-1$. Only the last rank in each equal-information group matters. In units of $\eps^{-2}$ and up to the common theorem constant, the ranked budget is
+\[
+ \max\{t\log2,\ \log(2M)/t\}=t\log2 .
+\]
+The rule imposing the family-wide $\log(2M)$ threshold on the smallest information instead pays $t\log(2M)$. The ratio of these two real thresholds is exactly $t+1$. At $0<\eps\le1/8$, Proposition~\ref{th:family} gives optimal batch cost $\Theta(\eps^{-2}\log M)$; uniform budgeting requires $\Theta(\eps^{-2}\log^2 M)$ on this same design. The comparison is to that sufficient rule for simultaneous estimation.
+
+A two-level allocation also attains this order: allow failure probability $0.05$ for the crossing triple and $0.05/(M-1)$ for each of the others in the single-query tail bound. The all-rank criterion gives both necessity and sufficiency for arbitrary designs without specifying levels. Corollaries~\ref{cor:cells} and~\ref{cor:functions} in Appendix~\ref{sec:events} give the corresponding cell and function-family guarantees.
+
+\section{Cells and functions of the linked fields}\label{sec:events}
+
+The parity risk translates into cell-probability risk, but the size of a visible cell displacement matters. A parity perturbation of amplitude \(\theta\) at order \(s\) moves a single specified cell by only \(2^{-s}|\theta|\). The distinction matters to a user requesting just the probability of a single rare joint outcome.
+
+\begin{supportcor}[Joint cells]\label{cor:cells}
+Let $s_*=\max_{S\in\cQ}|S|$ for a nonempty query family. Prescribe one or more patterns on each support. For \(0<\eps\le2^{-s_*}/8\), simultaneous cell accuracy \(\eps\) with confidence \(0.9\) requires the ranked inequalities of Proposition~\ref{th:family} on \(\cQ\) with constant \(c_r/4^{s_*}\). Applying its upper threshold to each ranked member of the nonempty downward closure \(\cD\) guarantees the same cell accuracy. Equivalently up to order-dependent constants, imposing them on \(\cQ\) with constant \((r+1)C_r^{\mathrm{sim}}\) suffices. With a fixed protocol the batch count therefore has order \eqref{eq:family}. For one pattern meeting \(k\) fixed blocks the rate is \(\Theta_k(\max\{1,b^{k-2}\eps^{-2}\})\) throughout \(0<\eps\le2^{-k}/8\). For one cell under any design the minimax expected absolute error is \(\Theta_s(\rad)\).
+
+\end{supportcor}
+
+For \(a_T=\prod_{i\in T}a_i\), direct expansion gives the transform and its perturbation:
+\begin{align}
+ p_{S,a}:=P(X_S=a)&=2^{-|S|}\sum_{T\subseteq S}a_T\mu_T,\label{eq:cell}\\
+ p_{S,a}(P_{T,\theta})-p_{S,a}(P_0)
+ &=\1_{\{T\subseteq S\}}2^{-|S|}a_{T\cap S}\theta
+ \qquad (T\ne\varnothing).\label{eq:shift}
+\end{align}
+All closure moments within \(\eps\) give cell errors at most \((1-2^{-|S|})\eps\). Since \(I(T)\ge I(S)\) for nonempty \(T\subseteq S\), each of the first \(j\) closure supports has a parent with information at most \(I^{\cD}_{(j)}\). One parent covers at most \(2^r\) subsets. Thus \(I^{\cD}_{(j)}\ge I^{\cQ}_{(q)}\) for \(q=\lceil j/2^r\rceil\), and \(\log(2j)\le(r+1)\log(2q)\). Apply Proposition~\ref{th:family}.
+
+For necessity choose one prescribed pattern on each of the first \(j\) parent supports and set \(\theta=4\,2^{s_*}\eps\le1/2\). Its own alternative moves that cell by at least \(4\eps\). For distinct \(S,T\) with \(T\not\subseteq S\), only the \(S\)-alternative moves the chosen \(S\)-cell. If \(T\subsetneq S\), inspect the \(T\)-cell instead. By \eqref{eq:shift} this separates every pair, including the null, and costs at most \(4^{s_*}d_j\) in the testing argument.
+
+For general families, the coefficientwise lower bounds below are necessary tests on individual directions. Even taken together, these tests can miss the joint difficulty of a function family.
+
+\begin{supportcor}[Bounded functions]\label{cor:functions}
+Fix a protocol and a nonempty query family with $\max_{S\in\cQ}|S|\le r$. For \(0<\eps\le1/8\), the simultaneous batch complexity for \emph{all} \(|f|\le1\) depending on any one \(S\in\cQ\) has order \eqref{eq:family}, at confidence \(0.9\). For a general family \(\mathcal F\) of known degree-at-most-\(r\) functions with uniform-measure Walsh coefficients \(c_T(f)\), put
+\[
+ \cD_f=\bigcup_{f\in\mathcal F}\{T\ne\varnothing:c_T(f)\ne0\},\qquad
+ B_f=\sup_{f\in\mathcal F}\sum_{T\ne\varnothing}|c_T(f)|.
+\]
+If \(0<B_f<\infty\), \(n_\star(\cD_f,\min\{1/8,\eps/B_f\})\) batches suffice for simultaneous error \(\eps>0\). If \(B_f=0\), zero batches suffice. For a single \(f\) let
+\(A(f)=\sum_{T\ne\varnothing}|c_T(f)|a_{k(T)}b^{(k(T)-2)/2}\), where \(a_1=1\) and \(a_h=\sqrt{F_h}\) for \(h\ge2\). At most \(m_r\max\{1,\lceil10 A(f)^2/\eps^2\rceil\}\) batches suffice. Each term with \(|c_T(f)|\ge8\eps\), \(T\ne\varnothing\), requires at least \(\max\{1,\gamma_r|c_T(f)|^2 b^{k(T)-2}/\eps^2\}\) batches, for \(\gamma_r=2(0.8)^2/(16A_r)\).
+\end{supportcor}
+
+
+
+\subsection{Proof of Corollary~\ref{cor:cells}}\label{app:cells}
+Expanding \(\prod_{i\in S}(1+a_iX_i)/2\) yields \eqref{eq:cell}. For threshold \(z\), the number of closure supports with \(I(T)\le z\) is at most \(2^r|\{S\in\cQ:I(S)\le z\}|\), also at ties. This proves the closure comparison in Corollary~\ref{cor:cells}. The testing KL at rank \(j\) is at most \(16A_r4^{s_*}\eps^2 I_{(j)}^\cQ\) by independence, proving the stated necessity with the same entropy and two-point constants. Substituting \(I(S)=nb^{2-k(S)}\) in the necessary and sufficient parent inequalities and applying the layer comparison yields \eqref{eq:family}.
+
+For example, the all-positive cells on \(\{1,3\}\) and \(\{1,2,3\}\) under the partition \(12|3\) have displacement vectors \((\theta/4,\theta/8)\) and \((0,\theta/8)\) at the two alternatives. The smaller requested cell separates them.
+
+For the strengthened single-cell bound, define \(Z_j=+1\) when all fields in touched block \(j\) match their specified values and \(Z_j=-1\) otherwise. Its positive count is the sum of the matching cells of \(H_{B_j}\). The all-hit pattern is a conjunction of \(k\) signs. Estimate all its nonempty subset moments as in the upper bound on \(k\) singleton fields. The constants then depend only on \(k\). For the converse choose \(k\) latent signs of law \(2^{-k}(1+\theta\prod_jz_j)\). Within touched block \(j\), assign each queried field \(a_i z_j\); keep every other field deterministic. On this submodel a touched histogram has exactly two possible row patterns, so its entire vector of counts is determined by the count of \(z_j=+1\), which is itself readable. Untouched histograms are fixed. Thus the full experiment has the latent-sign divergence in Proposition~\ref{th:lik}, and the target cell shifts by \(2^{-k}\theta\). For \(0<\eps\le2^{-k}/8\) choose \(\theta=4\,2^k\eps\). The singleton testing calculation gives the required constant with \(s\) replaced by \(k\).
+
+For each nonempty $T\subseteq S$, the block count can only decrease upon restriction. Hence $I(T)\ge I(S)$ in every design. Apply Proposition~\ref{th:risk} to each summand of \eqref{eq:cell}. Its weighted sum has expected absolute error at most $(\max_{j\le s} C_j)\min(1,I^{-1/2})$. Reusing the same input in different summands is allowed. In Appendix~\ref{app:test} the original field-level pair has target separation \(2^{-s}\theta\) on the prescribed pattern. The lower constant is \(2^{-s}/(16\sqrt{A_s})\). The single-event result follows without asking an estimator to output anything else.
+
+\subsection{Proof of Corollary~\ref{cor:functions} and precision limits}
+Distinct Walsh characters are orthogonal in the uniform inner product, by sign reversal on any field in their symmetric difference. There are \(2^d\) characters in the \(2^d\)-dimensional function space. Hence
+\[
+ c_T=2^{-d}\sum_x f(x)\chi_T(x),\quad f=\sum_T c_T\chi_T,\quad
+ \sum_T c_T^2=2^{-d}\sum_x f(x)^2.
+\]
+If \(f\) depends only on \(S\), sign reversal shows \(c_T=0\) outside \(T\subseteq S\). Cauchy--Schwarz gives \(\sum|c_T|\le2^{|S|/2}\|f\|_\infty\). At precision \(2^{-r/2}\eps\) on closure moments, \(|\sum_{T\ne\varnothing}c_T(\widehat\mu_T-\mu_T)|\le\eps\) simultaneously for all these functions bounded by one. The closure rank comparison and Proposition~\ref{th:family} yield the upper bound, with the factor \(2^r\) absorbed into the constants. Conversely any simultaneous procedure on this class includes an answer to each character in \(\cQ\); its required number of batches is at least \eqref{eq:family} up to the same lower constant.
+
+For an arbitrary degree-at-most-\(r\) family with \(0<B_f<\infty\), use the same deterministic error inequality with tolerance \(\min(1/8,\eps/B_f)\) on the union \(\cD_f\). Taking the supremum over \(f\) proves the stated sufficiency. A zero supremum means all members are known constants. A family of individually bounded functions may have $B_f=\infty$: the multiples $j\chi_T$, $j\ge1$, already have unbounded coefficient sums. For an individual \(f\), use \(m_r\) batches per group, construct each nonconstant moment using the first \(m_{k(T)}\) batches, and use the first-batch mean when \(k(T)=1\). The weighted sum is unbiased. Its centered \(L^2\) norm is at most \(A(f)\), even when the summands share batches. Averaging \(g=\max(1,\lceil10A(f)^2/\eps^2\rceil)\) independent groups gives variance at most \(A(f)^2/g\), hence by Chebyshev error probability at most \(0.1\). Constant functions can be evaluated directly. For any nonempty \(T\) with \(|c_T|\ge8\eps\), take \(|\theta|=4\eps/|c_T|\le1/2\). Under \(P_{T,\theta}\) the expectation changes only through this coefficient, by magnitude \(4\eps\). The testing bound gives \(n A_r(4\eps/|c_T|)^2 b^{2-k(T)}\ge2(0.8)^2\), and zero batches are impossible. Taking the maximum over visible \(T,f\) supplies a lower bound for a family.
+
+
+\section{Approximation, testing and precision}\label{app:phase}
+\subsection{Reduction and duality}\label{app:reduction}
+Let $S$ be a finite support for $f$. Marginalizing each dense histogram to its fields in $S$ produces the active experiment for the marginal law of $X_S$. Conversely, extending every active row by fixed outside bits embeds each active law in the full model. In this submodel one recovers the full histogram deterministically from the active one, including untouched blocks. These two maps give equality of minimax risks and batch requirements. For approximation one may extend an active approximant constantly in the other fields. Conversely, averaging any full-cube approximant over independent fair outside bits deletes every character using one of those bits and weakly reduces the uniform error. Both comparisons therefore use exactly \eqref{eq:dist}.
+
+Let $V$ be a linear space on the finite active cube containing the constants. Put $\delta=\operatorname{dist}_\infty(f,V)$. A best approximant exists since a minimizing sequence may be restricted to a closed bounded ball in $V$. For any signed $\nu$ with $\nu V=0$ and $\|\nu\|_1\le1$, $\nu f=\nu(f-g)\le\|f-g\|_\infty$ for each $g\in V$. To see that equality is attainable when $\delta>0$, define the functional $g+af\mapsto a\delta$ on $\operatorname{span}(V,f)$. Its norm is one because $\|g+af\|_\infty\ge |a|\delta$, with equality for a residual of a best approximant. Hahn--Banach extends it at norm one to the full space; its coordinates give the required $\nu$. Since $\nu\mathbf1=0$, its Jordan masses are each $1/2$. The case $\delta=0$ in the risk-limit claim below follows by the upper bound alone. For Proposition~\ref{th:phase} the strict inequality always gives $\delta>0$.
+
+For the upper bound let $v=\eps-\Delta_{h+1}$ and $C=\max_{1\le j\le s}C_j$. On $n\ge1$ independent batches, $I(T)=n b^{2-k(T)}$. Proposition~\ref{th:risk} and the triangle inequality give
+\[
+ \sup_P\E_P|\widehat g-\E_Pg|
+ \le C\sum_{T\ne\varnothing}|c_T|\,n^{-1/2}b^{(k(T)-2)/2}.
+\]
+Here $\widehat g=c_\varnothing+\sum c_T\widehat\mu_T$, dropping the empty term from the sum. It suffices to take
+\[
+ n=\max\{1,\lceil (10C\textstyle\sum_{T\ne\varnothing}|c_T|/v)^2 b^{h-2}\rceil\}.
+\] The probability that this estimation error exceeds $v$ is at most $1/10$, and the approximation costs at most $\Delta_{h+1}$ under every law. The same statement allows all estimates to share the same batches.
+
+\subsection{The derivative on the complete release}
+For the endpoints of \eqref{eq:endpoints}, $P_\pm\ge\alpha U_0$. For a row law on the active cube we identify the law with its pushforward to the vector of block cell increments; this map is injective. Convolution on the resulting integer lattice gives the release law. The product rule and commutativity give $\dot q_t=bD*P_t^{*(b-1)}$. Since $P_t\ge\alpha U_0$, the denominator $q_t\ge\alpha U_0*P_t^{*(b-1)}$ coordinatewise. Both operations use all the cells of every block.
+
+At fixed $t$, independently decompose each of the other $b-1$ rows using $P_t=\alpha U_0+(1-\alpha)R_t$. Let $M$ count the uniform choices and let $Z$ sum the increments of the other rows. For translation $\tau_Z$, write
+\[
+ A=\tau_Z(D*U_0^{*M}),\qquad C=\tau_Z U_0^{*(M+1)}.
+\]
+Then $\dot q_t=b\E A$ and $q_t\ge\alpha\E C$. Dependence of $R_t$ on $t$ is harmless because this representation is applied after differentiation. If $C(H)=0$ then $A(H)=0$ as $D$ is absolutely continuous with respect to $U_0$. By Cauchy--Schwarz, $(\E A(H))^2/(\E C(H))\le\E[A(H)^2/C(H)]$, using zero for a common zero. Sum over $H$. Translation cancels, and the quotient for $N=M+1$ equals the conditional expectation of $(D/U_0)(X_1)$ under $N$ uniform rows: the numerator weights the first row by this signed density and the other rows by one.
+
+Expand $D/U_0=\sum_T d_T\chi_T$ in the uniform Walsh basis. Conditional on $H_N$, independent uniform permutations of each block's multiset place the marked row. For a local character on $T\cap B$, its conditional mean is its empirical average. Under the uniform experiment, local empirical averages $L_A,L_C$ on nonempty subsets of one block satisfy
+\[
+ \E L_A=0,\qquad
+ \E L_A L_C=N^{-2}\sum_{i,j}\E[\chi_A(X_i)\chi_C(X_j)]
+ =\1_{\{A=C\}}/N .
+\]
+Cross-row expectations vanish by independence. Within one row orthogonality gives the indicator. A local empty character is constantly one. Multiply across independent blocks: distinct $T$ have orthogonal projections, and the projection of $\chi_T$ has squared norm $N^{-k(T)}$. This proves \eqref{eq:fisher} including the deletion of $d_\varnothing=\sum D=0$.
+
+For any integer $k\ge1$, $N(N+1)\cdots(N+k-1)\le k! N^k$. Integrating $(1-y)^M y^{k-1}$ first conditionally on $M$ and then averaging gives
+\begin{align}
+ \E N^{-k}
+ &\le k\int_0^1 y^{k-1}(1-\alpha y)^{b-1}\,dy \nonumber\\
+ &\le k\alpha^{-k}\int_0^1 u^{k-1}(1-u)^{b-1}\,du
+ =\frac{k!}{\alpha^k b(b+1)\cdots(b+k-1)} .
+ \label{eq:inverse}
+\end{align}
+The second line extends the integral from $[0,\alpha]$ to $[0,1]$. For all nonzero directions $k(T)\ge h$, one may use $N^{-k(T)}\le N^{-h}$ before integrating. This proves the uniform path bound for every $b\ge1$.
+
+All coordinates of $q_t$ on the common feasible support are positive. The fundamental theorem of calculus and Cauchy--Schwarz give
+\[
+ \sum_H(\sqrt{q_1(H)}-\sqrt{q_0(H)})^2
+ \le \int_0^1\sum_H\frac{\dot q_t(H)^2}{4q_t(H)}\,dt .
+\]
+The affinity $\sum\sqrt{pq}=1-H^2(p,q)/2$ multiplies under products, so $H^2$ for independent factors is bounded by the sum of their squared distances. Also $2\TV\le H\|\sqrt p+\sqrt q\|_2\le2H$. For identical batches this gives $\TV_n^2\le nH^2$. A nearest-endpoint decision has maximal testing error at most $0.1$ because the gap $2\gamma\delta$ exceeds $2\eps$ at $\gamma=2\eps/(\delta+\eps)$. Hence
+\[
+ n\ge \frac{4(0.8)^2\alpha^{h+1}}{h!\sum_T d_T^2}\,b^{h-2}.
+\]
+Zero batches have zero testing distance and cannot succeed. Together with the upper bound this proves Proposition~\ref{th:phase}. Flat adjacent approximation errors leave an empty interval. For four-bit AND at $\eps=\Delta_2=3/8$, the stricter tolerance $1/4\in(1/6,3/8)$ costs $O(1)$ batches. Since $3/8<1/2$, deterministic rows with opposite event values exclude zero batches. Thus the cost here is $\Theta(1)$ even at equality. The rates at $h=1$ and $h=2$ both become constant at fixed precision because batches are indivisible.
+
+\subsection{Endpoint KL for the smoothed AND pair}\label{app:kl}
+For fixed $s,\alpha$, suppose that $d_T=0$ whenever $k(T)<h$ and $h\ge3$. Write $p=q_1$, $q=q_0$ and $L=\sum_T|d_T|$. We show how the specific convolution experiment controls directed KL. In the marked-row argument, convexity of $|x|^4$ with mixture weights proportional to $C(H)$ gives $|\E A|^4/(\E C)^3\le \E(|A|^4/C^3)$. Summing over $H$ now bounds
+\[
+ J_4(t):=\sum_H\frac{|\dot q_t(H)|^4}{q_t(H)^3}
+ \le b^4\alpha^{-3}\E_M\big\|\E_{U_0}[(D/U_0)(X_1)\mid H_N]\big\|_4^4 .
+\]
+For a nonempty local character the fourth moment of its empirical average is $v_N=(3N-2)/N^3$. In the fourth power, the nonzero ordered row tuples have all four entries equal or two pairs, giving $N+3N(N-1)$ before normalization. For one $T$ multiply these moments across blocks. For their sum use the weights $|d_T|/L$ in Jensen's inequality (the statement is trivial at $L=0$). Thus
+\[
+ J_4(t)\le b^4\alpha^{-3} L^3\sum_T |d_T|\,\E v_N^{k(T)}
+ \le C_{s,\alpha}L^4 b^{4-2h}.
+\]
+Indeed $v_N\le1$ and $v_N^h\le 3^h N^{-2h}$, so \eqref{eq:inverse} at $2h$ applies. No orthogonality of fourth-order cross terms is needed. Integrating the derivative of $q_t^{1/4}$, then using Jensen in $t$, yields
+$\sum |p^{1/4}-q^{1/4}|^4\le4^{-4}\int_0^1 J_4(t)\,dt$.
+
+Set $x=p(H)/q(H)$ and $\phi(x)=x\log x-x+1$. On $0<x\le2$, $\log x\le x-1$ gives $\phi(x)\le(x-1)^2\le6(\sqrt x-1)^2$. On $x>2$, $q\phi(x)\le p\log x$ and $p\le4096\,|p^{1/4}-q^{1/4}|^4$, since $1-2^{-1/4}>1/8$. A single ordered row has likelihood ratio at most $2^s/\alpha$. Taking a conditional expectation of the ordered $b$-row likelihood preserves the upper bound $(2^s/\alpha)^b$ for the full release. Hence
+\[
+ D(p\|q)=\sum_H q(H)\phi(x)
+ \le 6H^2(p,q)+4096\,b\log(2^s/\alpha)\sum_H |p(H)^{1/4}-q(H)^{1/4}|^4.
+\]
+Equations \eqref{eq:fisher} and \eqref{eq:inverse} make the first term $O_{s,\alpha}(L^2 b^{2-h})$. The second is $O_{s,\alpha}(L^4 b^{5-2h})$. Since $5-2h\le2-h$ for $h\ge3$, the directed divergence is $O_{s,\alpha,L}(b^{2-h})$. This argument uses the row likelihood cap on the tail of the histogram likelihood.
+
+When $h$ is the first nonzero layer, choose $T$ at that layer with $d_T\ne0$. Write $Y_j$ for the local character in its $j$th block and $m_j$ for its common endpoint mean. The single-batch statistic $G=b^{-1}\prod_{j=1}^h(W_j-bm_j)$ is observable for these specified endpoints. Expand over all $h$ row indices. If the indices differ, the factors associated with each row form a proper subset of the $h$ blocks. Each centered subset expectation agrees at the endpoints by expansion in local characters. The all-equal terms have centered expectation difference $d_T$ because all proper terms cancel. There are $b$ such terms, so $\E_pG-\E_qG=d_T$. Each centered column sum has $2h$th moment $O_h(b^h)$ by the same real tail integral used in Lemma~\ref{lem:contrast}. H\"older gives $\E_{p}G^2+\E_{q}G^2=O_h(b^{h-2})$. Factoring $p-q$ and using Cauchy--Schwarz gives
+\[
+ |d_T|^2\le 2 H^2(p,q)(\E_p G^2+\E_q G^2).
+\]
+Jensen under $p$ gives $D(p\|q)\ge-2\log\sum\sqrt{pq}\ge H^2(p,q)$, proving the reverse order for this fixed pair.
+
+For AND let $z$ count the positive signs, put $g(z)=(z^2-3z+1)/6$, and spread the respective signed masses $(-1,6,-8,3)/18$ uniformly on shells $0,2,3,4$. The degree-two approximant takes values $(1,-1,-1,1,5)/6$ at $z=0,\ldots,4$. The shell measure annihilates quadratics because its zeroth, first and second moments have numerators $-1+6-8+3$, $12-24+12$, and $24-72+48$, respectively. The permutation average of any degree-two or lower character is a polynomial of degree at most two in $z$. For the degree-three distance the Walsh expansion of $f=2^{-4}\prod_j(1+x_j)$ gives matching primal and dual values. In \eqref{eq:endpoints} take $\gamma=7/8$, so $D=(7/4)\nu$. For a particular triple the shell averages of its character at $z=0,2,3,4$ are $-1,0,-1/2,1$; hence $d_T=7/9$ for each triple. The top parity has $d_{[4]}=14/9$. The target gap is $7/24>1/4$, and $(115/384)^2/(1/128)=13225/1152$. All $b$ rows are positive at every field with probability $(115/384)^b$ under $P_+$ and $(1/128)^b$ under $P_-$. This single histogram atom gives $1+\chi^2\ge(13225/1152)^b$. The same ordered likelihood cap gives an exponential upper bound on $1+\chi^2=\E_p[p/q]$. The first nonzero layer is exactly three, giving $\Theta(1/b)$ directed KL by both bounds above.
+
+For the linear distance, $z/4-3/8$ attains $3/8$. Any affine approximant can be symmetrized to $g(z)$; then $3g(4)=4g(3)-g(0)$ implies $3(1-e)\le5e$ at uniform error $e$. A rare atom of masses $p,q$ contributes $p^2/q$ to the Pearson second moment but only $p\log(p/q)$ to KL.
+
+\subsection{Heterogeneous risk limits}\label{app:plateau}
+Index designs by $j$, with information $I_j(T)$. Let $\delta=\operatorname{dist}_\infty(f,V)$. For an approximant in $V$ of error $\delta$, all nonconstant coefficients multiply moments with $I_j(T)\to\infty$. Proposition~\ref{th:risk} and a finite sum give $\limsup R_j(f)\le\delta$. If $\delta>0$, take a unit dual measure annihilating $V$ as above. Fix $0<\alpha<1$ and use \eqref{eq:endpoints} with $\gamma=1-\alpha$. Only directions with $I_j(T)\to0$ can have $d_T\ne0$. In each batch use \eqref{eq:fisher} and \eqref{eq:inverse} with that batch's own $k(T)$. Integration and the product affinity bound give
+\[
+ \TV(Q_{j,+},Q_{j,-})^2\le
+ \frac{s!}{4\alpha^{s+1}}\sum_{T\ne\varnothing}d_T^2 I_j(T)\longrightarrow0.
+\]
+At any output the two absolute errors sum to at least the target gap. Integrating this inequality over the common mass $\min(Q_{j,+},Q_{j,-})$, including an independent random seed if necessary, bounds the maximum risk below by $(1-\alpha)\delta(1-\TV)$. Take the design limit first, then send $\alpha$ to zero. This yields the constant one in the risk limit.
+
+In the two-partition AND background without a pilot every triple contains either $12$ or $34$, and all pairs already touch at most two blocks. Thus all proper characters have diverging information, and only the top parity has vanishing information. For a single partition put $y_B=2\mathbf1_{\{X_B=+^B\}}-1$ on each of its three blocks. Dropping the top term in $\prod_B(1+y_B)/8$ leaves a function of block degree at most two, with error $1/8$. Conversely restrict to the eight rows repeating a common sign inside each block. Every available character restricts to one of degree at most two on these three signs. Multiplying uniform mass on the eight rows by their three-way parity annihilates these directions and attains $1/8$ on AND. This proves the limit for either choice of the single partition.
+
+\subsection{Multipoint confidence limits}
+\begin{supportcor}[Multipoint confidence limit]\label{cor:confidence}
+Under Proposition~\ref{th:limit}, fix $\eps>0$. Write
+\[
+ p_j(\eps)=\sup_{\widehat m}\inf_P\Prob_P(|\widehat m-Pf|\le\eps).
+\]
+Its limit is one if $\eps>\delta$. If $\delta/\eps\notin\mathbb Z$ its limit is
+$1/\lceil\delta/\eps\rceil$. If $\delta/\eps$ is a positive integer $m$, the limit inferior is at
+least $1/(m+1)$ and the limit superior at most $1/m$. Both bounds are attainable
+for the same query and visible space, and an alternating design attains both subsequentially. Two closed success intervals touch at a target gap of $2\eps$. Disjoint packing requires a strictly larger gap.
+\end{supportcor}
+
+\paragraph{Proof.}\label{app:confidence}
+Let $g\in V$ attain the uniform distance $\delta$, and let $C_j$ estimate $Pg$ with
+$\sup_P\E_P|C_j-Pg|\to0$ by Proposition~\ref{th:risk}. If $k\eps>\delta$, fix $0<h\le k\eps-\delta$.
+On $|C_j-Pg|\le h$, the interval $[C_j-\delta-h,C_j+\delta+h]$ contains $Pf$.
+Partition it into $k$ equal closed intervals and independently select one of their
+midpoints uniformly. Each interval has radius at most $\eps$. Markov's inequality
+therefore gives $\liminf_j p_j(\eps)\ge 1/k$.
+
+For the upper bound take $k\ge2$ with $(k-1)\eps<\delta$. Fix $\gamma<1$ with
+$(k-1)\eps<\gamma\delta$. For a unit distance witness $\nu$ annihilating $V$,
+the endpoints in \eqref{eq:endpoints} lie on the same visible fiber, dominate
+$(1-\gamma)U_0$, and have target gap $2\gamma\delta$. Take $k$ equally spaced
+laws on their segment. Any pair has difference $D$ annihilating $V$. Integrating
+Lemma~\ref{lem:fisher} as in \eqref{eq:energy} bounds its squared log TV by
+\[
+ \frac{s!}{4(1-\gamma)^{s+1}}\sum_{T\ne\varnothing}I_j(T)(D\chi_T)^2=o(1).
+\]
+Consequently each success probability transfers to the first log law at cost $o(1)$,
+uniformly over randomized rules. The target gaps exceed $2\eps$, so the $k$ closed
+success intervals are disjoint. Their probabilities under the common output law
+sum to at most one, giving $\limsup_j p_j(\eps)\le1/k$. The bound for $k=1$ is
+automatic. Off the integers, both arguments use $k=\lceil\delta/\eps\rceil$
+when $\delta>0$. At $\delta=m\eps$ they give $k=m+1$ for the cover and $k=m$
+for the packing. When $\delta=0$, one midpoint suffices at every $\eps>0$.
+
+\paragraph{Both critical limits for the same query.}
+Use four singleton blocks, $Y=X_1X_2X_3$, $Z=X_4$, and $f=Y+Z$.
+For $j\ge2$ let $\mathcal D_j^-$ contain $n=j^8$ batches of size $b=j^{11}$.
+The information values by degree are $j^{19},j^8,j^{-3},j^{-14}$, so $V$ contains
+exactly the terms of degree at most two. The approximant $Z$ has error one, and
+$U_0Y$ is a unit witness annihilating $V$ with $(U_0Y)f=1$. Thus $\delta=1$.
+
+Fix $m\ge1$, $\eps=1/m$ and $t=-1+2i/m$, $0\le i\le m$. Let the first three
+fields have mass $(1+(1-\alpha)tY)/8$, independently of $Z$ with mean $dt$,
+where $\alpha=j^{-10}$ and $d=2j^{-10}$. The targets $(1-\alpha+d)t$ have gaps
+strictly exceeding $2/m$. For one batch Proposition~\ref{th:lik} bounds the parity columns' KL to
+the uniform-row log by their chi-square divergence
+$\sum_{i=1}^b ((1-\alpha)t)^{2i}/\binom bi$. The terms $i=1,b-1$ contribute
+at most $2/b$ together. The middle terms sum to at most $(b-3)/\binom b2$,
+and the last is at most $e^{-2\alpha b}$. Observing all $nb$ ordered $Z$ values
+costs at most $nbd^2$ in KL by the one-row chi-square bound. Independence and
+data processing therefore bound the full-log KL to a common uniform-row log by
+$n(4/b+e^{-2j})+4/j=o(1)$. Pinsker and disjointness give the limit $1/(m+1)$
+on $\mathcal D_j^-$ by the covering lower bound.
+
+For $\mathcal D_j^+$ add one independent batch of odd size $r=2j^8+1$.
+Its four information increments are $r,1,1/r,1/r^2$, each negligible relative
+to the original information of that degree. Read $B=\prod_{i=1}^rY_i$ from the
+three column products, and put $h=j^{-9}$. For $t=PY$ we have $\E B=t^r$.
+Set $J_+=[-1+h,1]$ and $J_-=[-1,1-h]$. If $|t|\le1-h$, both intervals contain
+$t$. Otherwise the probability of choosing the wrong sign is
+$(1-|t|^r)/2\le rh/2$. Estimate $PZ$ by its mean $\bar Z$ in the original
+$nb$ rows. Chebyshev bounds the chance of error exceeding $h/2$ by $4/(nbh^2)$.
+For every row law, even when $Y$ and $Z$ are dependent,
+\[
+ \Prob_P\{Pf\in\bar Z+J_B+[-h/2,h/2]\}\ge 1-rh/2-4/(nbh^2)=1-o(1).
+\]
+This interval has length two. Sampling one of its $m$ equal-tile midpoints
+uniformly gives the matching limit $1/m$. Alternating the designs preserves
+the information dichotomy and realizes both bounds as subsequential limits.
+
+\subsection{The fixed finite experiment on a moment fiber}\label{app:fiber}
+We prove Proposition~\ref{th:fiber} for the entire probability simplex on the active cube. If additional fields occur in the original release, the deterministic extension and marginalization in Appendix~\ref{app:reduction} give the same minimax value. Write $F_v=\{P:v(P)=v\}$, $d=\max f-\min f$, and
+\[
+ L(P,a)=\sum_{y\in\mathcal Y}q_P(y)|a_y-Pf|,\qquad
+ r_\eta(v)=\min_{a\in J^{\mathcal Y}}\max_{P:\|v(P)-v\|_\infty\le\eta}L(P,a).
+\]
+Clipping a decision to $J$ reduces its loss. Each $q_P(y)$ is a finite sum of products of row probabilities, so $L$ is jointly continuous. The row simplex, $K$, the enlarged fibers centered in $K$, and the action cube are compact. All displayed inner extrema exist.
+
+For the upper bound we need $\lim_{\eta\downarrow0}\sup_{v\in K}r_\eta(v)=\sup_{v\in K}r_0(v)$. Inclusion of the exact fiber gives one inequality. For the other, take $\eta_i\downarrow0$ and centers approaching the upper limit, passing to a subsequence with $v_i\to v$. Evaluate each minimum using a fixed optimal action at $v$. The maximizing $P_i$ for this action on the enlarged fibers have a subsequential limit in $F_v$. Continuity bounds the upper limit by $r_0(v)$. Take a finite $\eta$-net of $K$. From the background log Proposition~\ref{th:risk} gives coordinate estimates $\widehat v$ with $\sup_P\Prob_P(\|\widehat v-v(P)\|_\infty>\eta)\to0$, by Markov and a finite union bound. Use a nearest net point $w$ to $\widehat v$, with fixed tie-breaking, and use its optimal action for $r_{3\eta}(w)$ on the pilot. On the good event $\|w-v(P)\|_\infty\le3\eta$. Conditional on the background, the pilot has law $q_P$, so the risk is at most $\sup_{v\in K}r_{3\eta}(v)+d\,o(1)$. Take $j\to\infty$ and then $\eta\downarrow0$. For an empty moment vector the net consists of one point.
+
+For the lower bound fix $v$ and $P_*\in F_v$. For $P\in F_v$ put $P^\alpha=(1-\alpha)P+\alpha U_0$ with fixed $0<\alpha<1$. The segment from $P_*^\alpha$ to $P^\alpha$ dominates $\alpha U_0$, and its direction $D$ vanishes on every moment with diverging background information. Integration of Lemma~\ref{lem:fisher} along that segment and multiplication of affinities give, for the complete background law $Q_{j,P}$,
+\[
+ \TV^2(Q_{j,P^\alpha},Q_{j,P_*^\alpha})\le
+ \frac{s!}{4\alpha^{s+1}}\sum_{T:I_{\mathcal B_j}(T)\to0}
+     I_{\mathcal B_j}(T)(D\chi_T)^2=o(1).
+\]
+The convergence is uniform in the fiber since $|D\chi_T|\le2$. For any clipped estimator under $P^\alpha$, substitute an independent background from the common law $Q_{j,P_*^\alpha}$. This changes its risk by at most $d\,o(1)$. Average its decisions for each $y$ over this common randomness and any private seed. The result is one action vector $a$ for all $P\in F_v$ and Jensen's inequality can only decrease absolute risk. If $M_0$ is the fixed total number of pilot rows, coupling each smoothed row with its original gives $\TV(q_{P^\alpha},q_P)\le M_0\alpha$. Also $|P^\alpha f-Pf|\le d\alpha$. Thus the worst original full-log risk is at least $r_0(v)-d[(M_0+1)\alpha+o(1)]$. Let $j\to\infty$, then $\alpha\downarrow0$, and take the supremum over $v$. This order covers fibers containing boundary laws.
+
+For an empty pilot, the optimal action on a fiber is the midpoint of its target range. Its worst half-width equals $\delta$ in \eqref{eq:plateau}: a best $g\in V$ bounds it above by $\delta$, and the two normalized Jordan parts of a distance witness share all visible moments and differ in target by $2\delta$ when $\delta>0$.
+
+\subsection{Two pilots with identical limiting information}\label{app:pilots}
+The design in Corollary~\ref{th:separation} has background information at least $j$ on each proper nonempty subset, and exactly $2/j$ on $S=[4]$. The complete-row pilot contributes one to each coordinate. The size-two pilot contributes $2^{2-k(T)}$, hence one on $S$. Proposition~\ref{th:fiber} gives existence of both risk limits. On each fiber,
+\[
+ Pf=\tfrac1{16}\big(1+\textstyle\sum_{\varnothing\ne T\subsetneq S}P\chi_T+\theta\big),
+ \qquad \theta=P\chi_S .
+\]
+Translation and positive rescaling of actions on that fiber divide the minimax parity risk by 16. Clipping transformed actions to the feasible target range has no cost.
+
+For the complete-row pilot, let $Y=\chi_S(X)$ and report $Y/2$ for $\theta$. Its absolute risk, with $t=|\theta|$, is $1/2-t^2$ for $0\le t\le1/2$ and $t/2$ for $1/2\le t\le1$. Thus the bound $1/2$ holds on every fiber. For necessity choose the zero-proper-moment fiber $P_\theta(x)=(1+\theta\chi_S(x))/16$, $-1\le\theta\le1$. Given $Y$ the row is uniform on its parity class under every parameter giving that class positive mass. Put prior weights $(1/4,1/2,1/4)$ on $(-1,0,1)$. After observing $Y$, the posterior gives equal weight to $0$ and $Y$. The Bayes risk is $1/2$. This proves the full-model AND limit $1/32$.
+
+For the size-two pilot use the same fiber and the prior giving total mass $5/13$ to $|\theta|=1$ and $8/13$ to $|\theta|=1/2$, split equally between the two signs at each magnitude. The local row parities $(U,V)=(X_1X_2,X_3X_4)$ have mass $(1+\theta uv)/4$. Conditional on the two columns' sign counts, the finer cells within their parity classes are allocated independently and uniformly by a parameter-free channel (Appendix~\ref{app:lower}). We can therefore average a rule over that channel using Jensen's inequality. When neither column ties, let $z$ be the product of the two constant signs. The unconditional probability of that outcome, summed over the two sign pairs of product $z$, is
+\[
+ p_z(\theta)=(1+z\theta)^2/8 .
+\]
+Flip either parity column and change the parameter and action signs by the product of the flips. The prior and absolute loss are invariant. Averaging over this finite group yields a rule of no greater Bayes risk. A tied column has a sign flip fixing both counts and negating the action, so its action is zero. The untied actions are $az$ for one $a\in[-1,1]$. At $\theta=1$ the risk is $1-a/2$. At $\theta=1/2$ the weights for $z=+,-$ and ties are $9/32,1/32,22/32$, respectively. Hence the risk is at least $5a/16+7/32$ by $|a-1/2|\ge a-1/2$ and $|a+1/2|\ge a+1/2$. Weighting the two bounds gives
+\[
+ (5/13)(1-a/2)+(8/13)(5a/16+7/32)=27/52 .
+\]
+At $a=1$ both bounds are attained. The prior Bayes risk is exactly $27/52$ for parity and $27/832$ for AND. The global minimax value is at least this large. The standalone check independently takes a posterior median at each of the $\binom{5}{2}^2=100$ complete size-two pilot histogram atoms. Since $27/832>26/832$, alternating the pilots gives the nonconvergence noted immediately after Corollary~\ref{th:separation}.
+
+\subsection{Finite-sample dual certificates}\label{app:finite}
+\begin{supportprop}[Function risk for any finite design]\label{th:unified}
+For $s\ge1$, let $M_s=2^s-1$, $K_s=2^{s+1}s!$ and $C_s^*=\max(1,C_1,\ldots,C_s)$, using the single-character constants of Proposition~\ref{th:risk}. For every $f$ and every design,
+\[
+ \frac{\Phi_I(f)}{4\sqrt{K_sM_s}}\ \le\ R_{\mathcal D}(f)\ \le\ C_s^*\Phi_I(f).
+\]
+Both bounds hold for the empty design and for arbitrary mixtures of batch sizes and partitions, including $b_\ell=1$ and $k_\ell(T)=1$. A constant query has zero risk.
+\end{supportprop}
+
+The upper bound follows from \eqref{eq:bias}. For the lower bound an optimizer of \eqref{eq:dual} has $\mathcal E_I(\nu)\le M_s$. With $\gamma=1/(2\sqrt{K_sM_s})$, \eqref{eq:energy} gives $\TV\le1/2$, and \eqref{eq:common} gives the stated constant. Under Proposition~\ref{th:limit} a best approximant in $V$ bounds $\limsup_j\Phi_{I_j}(f)$ by $\delta$. A distance witness annihilating $V$ eventually meets every cap in \eqref{eq:dual}, giving the reverse bound.
+
+Appendix~\ref{app:pricing} gives dimension gaps for the linear program and its quadratic analogue.
+The finite linear program \eqref{eq:phi} has dual
+\begin{equation}
+ \Phi_I(f)=\max\big\{\nu f:\nu1=0,\ \|\nu\|_1\le1,\
+                 |\nu\chi_T|\le w_T\ \text{for all }T\ne\varnothing\big\}.
+ \label{eq:dual}
+\end{equation}
+Indeed, impose the two pointwise inequalities $\pm(f-g)\le z$ and minimize $z+\sum w_T u_T$ subject to $\pm\widehat g(T)\le u_T$. The difference of the pointwise multipliers is $\nu$ and their sum has mass at most one. The free intercept forces $\nu1=0$. The two coefficient multipliers have difference $\nu\chi_T$ and sum at most $w_T$. Conversely the positive and negative parts attain the required sums. The primal is feasible and bounded below, so finite LP duality gives equality with attainment.
+
+A dual optimizer can have strictly less than unit mass in total variation. For one field observed in a single batch of size 16 and $f(x)=x$, the unique optimizer has masses $+1/8,-1/8$ at $+1,-1$. It has $\|\nu\|_1=1/4$. At $\gamma=1/4$, assigning just $(1-\gamma)U_0$ as common mass would leave each endpoint with mass $13/16$. Equation~\eqref{eq:endpoints} preserves both normalization and the directional separation.
+
+
+For a dual optimizer, $\mathcal E_I(\nu)\le M_s$ since each $I(T)(\nu\chi_T)^2\le1$. Set $\gamma=1/(2\sqrt{K_sM_s})$. Then \eqref{eq:energy} gives $\TV\le H\le1/2$, and \eqref{eq:common} gives the lower constant of Proposition~\ref{th:unified}. Its upper constant follows from \eqref{eq:bias}. In an empty design the risk and the program both equal half the target range. The midrange attains that error, and the half-difference of two extremal point masses is dual feasible. For $f=\chi_T$, $g=f$ and $\nu=w_T U_0\chi_T$ give $\Phi_I(f)=w_T$.
+
+\paragraph{A finite design where partial approximation helps.}
+Take one batch of four rows on three singleton blocks. For $f=x_1+x_2+2\mathbf1_{\{+++\}}-1$, the full Walsh expansion costs $19/8$ and the best constant costs $3$. Keeping just $g=x_1+x_2$ has uniform error one and weighted coefficient cost one. To see that the value $2$ is optimal, take
+\[
+ \nu=\tfrac12\delta_{+++}-\tfrac14\delta_{-++}-\tfrac14\delta_{+-+}.
+\]
+Its first two singleton moments are $1/2$, its third is zero, and all higher-order caps equal one. It is feasible and $\nu f=2$. Thus even when there are only three fields, paying attention to the target changes the optimal approximant.
+
+For the two background partitions in Corollary~\ref{th:separation}, give each $\lfloor\lambda b/2\rfloor$ batches for fixed $0<\lambda<\infty$. The top information tends to $\lambda$ while all proper nonempty information diverges. The witness $w_{[4]}U_0\chi_{[4]}$ yields $w_{[4]}/16\le\Phi_I(f)$, and $g=f$ gives $\Phi_I(f)\le\sum_{T\ne\varnothing}w_T/16$. Thus $\Phi_I(f)\to\min(1,\lambda^{-1/2})/16$. Proposition~\ref{th:unified} bounds the liminf and limsup of risk by fixed multiples of this quantity. Theorem~\ref{th:A} identifies the unrestricted limiting AND risk as $R(G_\lambda,A_1)/16$.
+
+\paragraph{Single-character proof.}
+Let $B_I(f)=\max_{T\ne\varnothing}w_T|\widehat f(T)|$. Each weighted coefficient is bounded by the objective in \eqref{eq:phi}, since $|\widehat{f-g}(T)|\le\|f-g\|_\infty$. Using $g=f$ for the reverse comparison gives $B_I(f)\le\Phi_I(f)\le M_s B_I(f)$. Let $T$ maximize $B_I$. A parity perturbation of amplitude $w_T/(2\sqrt{A_s})$ separates its target from the uniform null by $B_I(f)/(2\sqrt{A_s})$. Proposition~\ref{th:lik} bounds its KL by $1/4$. Two-point testing thus gives the lower comparison for fixed $s$. Equation~\eqref{eq:bias} gives the upper bound. The multi-character argument in Appendix~\ref{app:finite} gives the displayed lower constant and retains the target separation used in Proposition~\ref{th:phase} and Proposition~\ref{th:limit}.
+
+\subsection{Dimension gaps for the two coefficient costs}\label{app:pricing}
+Define the quadratic cost $\Psi_I(f)=\sup\{\nu f:\nu1=0,\ \|\nu\|_1\le1,\ \mathcal E_I(\nu)\le1\}$. Equation~\eqref{eq:energy} gives a testing lower bound proportional to $\Psi_I(f)$ at fixed $s$.
+\paragraph{Fully observed rows and the linear program.}
+For $s=2r+1$ put $u_i=(1-x_i)/2$ and take the sign query
+\[
+ f(x)=x_s(-1)^{\sum_{i=1}^r u_{2i-1}u_{2i}},\qquad N=2^{s-1}.
+\]
+Each factor $(-1)^{u_i u_j}=(1+x_i+x_j-x_ix_j)/2$ has four coefficients of modulus $1/2$. The disjoint pairs and the final sign give exactly $N$ nonconstant coefficients of modulus $N^{-1/2}$. Observe $N$ complete rows. All $w_T=N^{-1/2}$. The choice $g=f$ has cost one. The signed mass $\nu(x)=2^{-s}f(x)$ has mass zero, $\|\nu\|_1=1$, and $\nu\chi_T=\widehat f(T)$, so \eqref{eq:dual} gives the matching value $\nu f=1$. But the sample mean has expected absolute error at most $1/\sqrt N$ at every row law since $f^2=1$.
+
+\paragraph{Quadratic pricing.}
+For a nonempty design let $J_I(g)^2=\sum_{T\ne\varnothing}\widehat g(T)^2/I(T)$. Then
+\[
+ \Psi_I(f)=\inf_g\{\|f-g\|_\infty+J_I(g)\}.
+\]
+Indeed the infimum is a continuous seminorm bounded by $\|f\|_\infty$. A supporting linear functional is bounded both by $\|\cdot\|_\infty$ and by $J_I$, by taking $g=0$ and $g=f$. These bounds require $\|\nu\|_1\le1$, $\nu1=0$, and $\sum I(T)(\nu\chi_T)^2\le1$ by weighted Euclidean duality. Conversely every such functional is bounded by the infimum by splitting $f=(f-g)+g$. These are exactly the constraints defining $\Psi_I$. For an empty design use the convention of zero cost at a zero coefficient and infinite cost at any nonzero coefficient in $J_I$. The identity then gives half the range.
+
+Fix any partition into nonempty blocks $B_1,B_2$, with $|B_1|+|B_2|=s$. For a block $B$ put $h_B=\mathbf1_{\{+^B\}}-\mathbf1_{\{-^B\}}$. Take $f=h_{B_1}h_{B_2}$ and $D_0=2^{s-2}$. Only odd subsets within each block survive, each with coefficient $2^{1-|B|}$ in $h_B$. Thus exactly $D_0$ global characters cross the two blocks with coefficient $1/D_0$, and $U_0 f=0$, $U_0|f|=U_0 f^2=1/D_0$. For $n\ge1$ batches of any sizes these characters have $I(T)=n$. The primal $g=f$ gives $1/\sqrt{nD_0}$. The signed mass $\nu=\sqrt{D_0/n}\,U_0 f$ has absolute mass $1/\sqrt{nD_0}\le1$, energy one and $\nu f=1/\sqrt{nD_0}$. This proves the exact value of $\Psi_I(f)$.
+
+Now use one batch of size two. Within each block repeat a single sign, $U$ in the first and $V$ in the second. Take $U$ fair and $V=U$ or $V=-U$, respectively. The target is $+1$ or $-1$. When the two sampled $U$'s differ, both complete tables show one row of each kind, at probability $1/2$ under either law. When they coincide the releases have disjoint supports. The common mass is exactly $1/2$, giving minimax risk at least $1/2$ by the triangle inequality on that mass.
+
+For the matching order upper bound, each $T$ requires only one or two local parity signs. Their counts are readable, so Proposition~\ref{th:risk} on these signs gives expected error at most $Cw_T$, $C=\max(1,C_1,C_2)$ independent of $s$. Applying \eqref{eq:bias} with this constant and Cauchy--Schwarz to the $2^s-1$ nonconstant coefficients gives $R_{\mathcal D}(f)\le C\sqrt{2^s-1}\,\Psi_I(f)$. Together the bounds give
+\[
+  \frac{2^{(s-2)/2}}{2}
+  \ \le\ \sup_{\mathcal D,f}\frac{R_{\mathcal D}(f)}{\Psi_I(f)}
+  \ \le\ C\sqrt{2^s-1}
+\]
+for each fixed bipartition, with the supremum over nonempty designs using it and nonconstant $f$. At the law with independent fair repeated signs, all $D_0$ active characters equal the same product $UV$ on every row. Their covariance matrix consists entirely of ones.
+
+
+\section{The triangular-array pure-parity experiment}\label{app:gaussian}
+Fix a nonempty support $S$, $|S|=s$. The row law $P_t$ has density
+$1+t\chi_S$ relative to the uniform law. Extra fields, if present, are
+independent fair bits. On the active cube, Walsh inversion identifies this
+line with the fiber where all nonconstant proper moments vanish.
+In array row $j$ write $n_j$ for the number of independent batches,
+$Q_{j,t}$ for their joint law, $I_j=\sum_{i=1}^{n_j}a_i$ and
+$\eta_j=\max_i a_i$. Throughout, $I_j\to\lambda\in(0,\infty)$ and
+$\eta_j\to0$. Thus $n_j\ge I_j/\eta_j\to\infty$. Batches with $k_i\le2$
+contribute at least one and eventually disappear. This requires $s\ge3$,
+and $b_i^{2-s}\le a_i\le\eta_j$ forces $b_{\min}=\min_i b_i\to\infty$.
+In particular $\sum_i a_i^2\le\eta_j I_j\to0$. No relation between the
+largest and smallest batch sizes is assumed.
+
+\subsection{Likelihoods and both simulation kernels on the interior}
+Suppress the batch index and write $p=k-2\ge1$ and $a=b^{-p}$. For the complete
+batch likelihood $\ell_t$ under the null, its linear coefficient
+$S_b=b^{1-k}\prod_h W_h$ has mean zero. By the orthogonality of Proposition~\ref{th:lik},
+\begin{align}
+ K_{b,k}(t,u)=\E_0\ell_t\ell_u
+ &=\sum_{m=0}^b (tu)^m\binom bm^{-p},\qquad \E_0 S_b^2=a,\nonumber\\
+ \E_0(\ell_t-1-tS_b)^2&=K_{b,k}(t,t)-1-t^2a.\label{eq:weakgram}
+\end{align}
+For $b\ge4$ and $t,u\in A_\rho$, the absolute sum from $m=2$ on is at most
+\[
+ \frac{\rho^4}{1-\rho^2}\binom b2^{-p}
+      +a\rho^{2b-2}+\rho^{2b}=O_{\rho,s}(a^2).
+\]
+Indeed $\binom bm\ge\binom b2$ for $2\le m\le b-2$, and the ratio
+$\binom b2^{-p}/a^2=(2b/(b-1))^p$ is bounded for $1\le p\le s-2$.
+Dividing the last two terms by $a^2$ leaves exponentially decaying terms
+times polynomials of degree at most $2(s-2)$. Under the null the $k$ sums
+$W_h$ are independent and each is a sum of $b$ independent fair signs. In its
+fourth power only four equal row labels or two pairs contribute, giving
+$\E_0 W_h^4=b+3b(b-1)$. Thus
+\[
+ \E_0 S_b^4=b^{4-4k}(3b^2-2b)^k=(3-2/b)^k a^2\le3^s a^2 .
+\]
+
+Write $S_i$ for the score of batch $i$. Under the null the preceding bounds
+give Lyapunov's condition $\sum_i\E_0 S_i^4/I_j^2\to0$, hence
+$Z_j=\sum_i S_i\Rightarrow N(0,\lambda)$. A union bound gives
+$\max_i|S_i|=o_P(1)$ and independence gives
+$\Var_0(\sum_i S_i^2)\le\sum_i\E_0 S_i^4=o(1)$.
+At fixed $t\in A_\rho$ the independent residuals $D_i=\ell_{i,t}-1-tS_i$
+are centered with $\sum_i\E_0D_i^2=o(1)$ by \eqref{eq:weakgram}.
+Consequently $\sum_iD_i=o_P(1)$ and $\sum_i D_i^2=o_P(1)$.
+For $v_i=tS_i+D_i$ this gives $\max_i|v_i|=o_P(1)$ and, by
+Cauchy--Schwarz, $\sum_i v_i^2=\lambda t^2+o_P(1)$. On
+$\max_i|v_i|\le1/2$ the absolute sum of log Taylor remainders is bounded
+by $C\max_i|v_i|\sum_i v_i^2$. Hence for $L_{j,t}=dQ_{j,t}/dQ_{j,0}$,
+\begin{equation}
+ \log L_{j,t}=t Z_j-\lambda t^2/2+o_{Q_{j,0}}(1).\label{eq:weaklog}
+\end{equation}
+
+Couple $Z_j$ and $Z\sim N(0,\lambda)$ at the null by evaluating their quantiles
+at one uniform draw. The limiting cdf is continuous and strictly increasing,
+so $Z_j\to Z$ almost surely. Draw the full null log conditionally on $Z_j$
+and denote the resulting joint law of log and $Z$ by $M_j$.
+For $L^G_t=\exp(tZ-\lambda t^2/2)$, equation~\eqref{eq:weaklog} gives
+$L_{j,t}-L^G_t\to0$ in probability at each fixed $t$. Moreover, uniformly on $A_\rho^2$,
+\[
+ \log\E_0 L_{j,t}L_{j,u}=\sum_i\log K_{b_i,k_i}(t,u)
+ =tu I_j+O_{\rho,s}(\textstyle\sum_i a_i^2)\longrightarrow\lambda tu .
+\]
+Here $\max_i a_i\to0$ justifies the log expansion. On the diagonal the second
+moments converge to $\E[(L^G_t)^2]=e^{\lambda t^2}$. Their boundedness gives
+fixed-$t$ convergence of the difference in $L^1(M_j)$. Multiplying by
+$L^G_t\wedge M$ preserves this convergence for fixed $M$. The error from
+truncating $L^G_t$ in the cross moment is bounded by Cauchy--Schwarz since
+its Gaussian marginal is fixed and square integrable. Thus
+$\E_{M_j} L_{j,t}L^G_t\to\E[(L^G_t)^2]$, proving convergence in $L^2(M_j)$
+at fixed $t$. The squared $L^2$ distances within the log likelihood family
+converge uniformly to $e^{\lambda t^2}+e^{\lambda u^2}-2e^{\lambda tu}$,
+the squared distances within the Gaussian family. This continuous function
+vanishes on the diagonal. Applying the triangle inequality through a finite
+net, first sending $j\to\infty$ then its mesh to zero, gives
+\[
+ \sup_{t\in A_\rho}\|L_{j,t}-L^G_t\|_{L^2(M_j)}\longrightarrow0 .
+\]
+The two conditional laws of $M_j$ give parameter-independent kernels.
+The joint laws tilted by the two likelihoods are at TV distance at most
+half their $L^2$ difference. Taking either marginal bounds the simulation
+error in that direction. Under the Gaussian tilt $Z/\lambda\sim N(t,1/\lambda)$.
+This proves both compact-interior claims. Actions can be projected to $A_1$
+and then have loss at most two, so the two interior minimax risks also converge
+to each other.
+
+\subsection{Closed-interval risk and maximal reverse deficiency}
+For each batch designate any one coordinate in $S$ before observing the data.
+In its block, split each cell of count $h$ by an independent
+$\operatorname{Bin}(h,(1-c)/2)$ draw, moving that many occurrences to the cell
+with the designated bit reversed. Make all splits from the original counts
+and then aggregate. All other tables are retained. Conditional on the ordered
+rows, independent bit flips induce exactly these splits. Their distribution
+given the log depends only on the observed counts. Before release the same
+flips preserve the uniform component and multiply $\chi_S$ by $c$ in the
+density. Independence over rows and batches gives the exact channel
+$Q_{j,t}\mapsto Q_{j,ct}$ for every design and every $|t|\le1$.
+
+Let $C_\lambda=\sqrt{\lambda/(2\pi)}$. Equal-variance Gaussian laws at $t,u$
+have TV $2\Phi(\sqrt\lambda|t-u|/2)-1\le C_\lambda|t-u|$ by integrating
+at their density crossing. Attenuate at a fixed $0<c<1$ and then use the
+interior forward kernel. The full-interval error is at most
+$o_{j,c}(1)+C_\lambda(1-c)$. Taking the design limit before $c\uparrow1$
+proves the forward deficiency claim and the corresponding upper bound on
+minimax risk. For the lower bound restrict to $A_c$, where both deficiencies
+vanish. Every clipped Gaussian rule has risk modulus at most
+$(1+2C_\lambda)|t-u|$ by the loss triangle inequality and the TV bound.
+Applying this to nearly optimal rules on $A_c$ shows that the Gaussian
+minimax risks on $A_c$ increase to the value on $A_1$. This proves the
+full-interval risk limit.
+
+For reverse simulation, let $F_i$ be the product of all local parity signs
+over the whole of batch $i$, recovered by multiplying the cell parities
+raised to their counts. These are independent signs of means $t^{b_i}$.
+The continuous function $m_j(t)=n_j^{-1}\sum_i t^{b_i}$ increases strictly
+from zero to one on $[0,1]$. For fixed $K\ge2$ let
+$t_{j,h}=m_j^{-1}(h/(K+1))$, $1\le h\le K$. Since $m_j(t)\le t^{b_{\min}}$,
+all $t_{j,h}\ge (K+1)^{-1/b_{\min}}\to1$. Nearest-mean decoding of
+$n_j^{-1}\sum_i F_i$ has error at most $4(K+1)^2/n_j$ by Chebyshev, uniformly
+in $h$. In the Gaussian experiment any randomized classifier has average
+success at most $1/K+C_\lambda[1-(K+1)^{-1/b_{\min}}]$ under equal class
+weights. Indeed, replacing each input law by $N(1,1/\lambda)$ leaves average success
+exactly $1/K$. Composing any Gaussian-to-log kernel with the flag decoder
+therefore gives the finite-row bound
+\[
+ \delta(G_\lambda,E_j)\ \ge\ 1-\frac1K-\frac{4(K+1)^2}{n_j}
+                  -C_\lambda\big[1-(K+1)^{-1/b_{\min}}\big].
+\]
+First let $j\to\infty$ at fixed $K$, then $K\to\infty$. Deficiency is at most
+one under our TV normalization. Only $n_j,b_{\min}\to\infty$ were used for
+this direction. Equal sizes give $t_{j,h}=(h/(K+1))^{1/b}$. Inversion of the
+mean handles arbitrarily unequal sizes without choosing a common scale.
+
+\subsection{Three designs on the same closed fiber}\label{app:three}
+For the four-field specialization of Proposition~\ref{th:gaussian} there are $n=2\lfloor\lambda b/2\rfloor$ batches, each contributing $1/b$ to the top coordinate. Its information tends to $\lambda$. Each proper triple contains $12$ or $34$ and meets at most two blocks in that protocol. Every smaller nonempty set meets at most two blocks in both. Thus all proper information diverges. On this fiber $P_t f=(1+t)/16$ for AND, so affine transformation divides all parity risks by 16. Numerically the three limiting pure-fiber AND risks are approximately $0.029757$, $0.031250$ and $0.033641$ on the pure fiber for the diffuse, complete-row and size-two designs, respectively.
+ 
+For the Corollary~\ref{th:separation} pilots, the independent background of $2j$ batches of size $j^2$
+has KL to its null law $O_c(1/j)$ uniformly on $A_c$, $c<1$, by
+\eqref{eq:weakgram} and the tail bound. One may discard the background or
+simulate it independently at zero with vanishing TV error. On $A_1$, ignoring
+it gives a risk upper bound equal to the pilot-only value. For the lower bound
+restrict first to $A_c$. Finite pilot probabilities $q_t(y)$ are polynomials
+in $t$, so every clipped pilot rule has the common continuous risk modulus
+$|t-u|+2\TV(q_t,q_u)$. The same exhaustion argument as for the Gaussian
+experiment gives the pilot-only value on $A_1$ as $c\uparrow1$.
+This justifies using endpoint priors for the pilot-only values. The complete-row pilot has
+value $1/2$ by the upper rule and matching Bayes risk in
+Appendix~\ref{app:pilots}.
+
+\paragraph{The size-two pilot.}
+On this fiber, local parity counts suffice for the complete tables by the
+parameter-free filling channel of Appendix~\ref{app:lower}. Symmetrizing a rule over
+column sign flips and averaging its randomized actions can only decrease
+worst absolute risk by invariance and convexity. Any tied column admits a
+flip that fixes the counts and negates the action, so the equivariant action
+there is zero. Otherwise it is $az$ for the product $z$ of the constant signs.
+Negative $a$ has endpoint risk above one, while $a=0$ achieves one.
+For $0\le a,t\le1$, the probabilities $(1+zt)^2/8$ give risk
+\[
+ r(t,a)=
+ \begin{cases}
+ [a(1+t^2)+3t-2t^2-t^3]/4,&0\le t\le a,\\
+ (1-a/2)t,&a\le t\le1 .
+ \end{cases}
+\]
+Symmetry covers negative $t$. Let $u$ solve $u^4+12u^2+4u-9=0$ in $(0,1)$
+and set $a_*=(3u^2+4u-3)/(2u)$. The polynomial is strictly increasing there
+and has opposite signs at $0.70359493019$ and $0.70359493020$, giving
+$u<a_*<1$. The first branch is strictly concave in $t$ and stationary at $u$
+for $a=a_*$. Substitution of the quartic gives $r(u,a_*)=r(1,a_*)$.
+These are the two branch maxima. For $a<a_*$ the risk at one increases,
+and for $a>a_*$ the risk at $u$ increases. Thus the exact closed-fiber value
+is $r_B=1-a_*/2\in(0.53825804,0.53825805)$. Equivalently, $r_B=3(u^{-1}-u)/4$. Eliminating $u$ gives
+$12r_B^3-4r_B^2+99r_B-54=0$, whose left side is strictly increasing.
+The unrestricted limiting AND risk for the size-two pilot is at least $r_B/16$.
+
+\paragraph{A hand-checkable risk gap.}
+For $Y=t+Z_0$, $Z_0\sim N(0,1)$, clip $dY$ to $[-1,1]$, with $d=3/5$.
+By symmetry take $0\le t\le1$. Clipping only above gives a risk upper bound
+$dF(t)$, where $q=2/3$, $B=5/3$ and
+$F(t)=\E|Z_0-qt|-\E(Z_0+t-B)_+$. Write $\phi,\Phi$ for the standard normal density and cdf.
+Then $F''(t)=2q^2\phi(qt)-\phi(B-t)$. The ratio $\phi(B-t)/\phi(qt)$ increases
+(its log derivative is $B-(1-q^2)t>0$), so $F'$ first increases then decreases,
+allowing an empty phase. Also $F'(1)=(1+2q)\Phi(q)-1-q>0$ since
+$\Phi(q)-1/2\ge\phi(0)(q-q^3/6)>3/14$ using $3/8<\phi(0)<2/5$ from $25/8<\pi<22/7$.
+Thus $F$ is maximized at an endpoint. At zero $dF(0)\le2d\phi(0)<12/25$.
+At one $F(1)=g(q)$ for $g(x)=\E(x-Z_0)_+$. From $g(0)=\phi(0)$, $g'(0)=1/2$ and $g''(x)=\phi(x)\le\phi(0)$ we get $g(q)\le q/2+\phi(0)(1+q^2/2)$. Hence the worst risk is
+strictly below $37/75<0.495<1/2$.
+
+\paragraph{Rational bounds for the Gaussian value.}
+At $\lambda=1$, write $\phi,\Phi$ for the standard normal density and cdf.
+Use $N=1024$, $h=2/N$, $v_i=-1+ih$ ($0\le i\le N$) and $L=32768$. A step rule
+moves from $v_i$ to $v_{i+1}$ at $c_i$, the nearest multiple of $1/L$ to
+\[
+ 10^{-6}x(1551479+52229x^2-3920x^4+526x^6-42x^8),
+ \qquad x=(v_i+v_{i+1})/2 .
+\]
+For a prior take $D=10^{12}$ and
+$w(v)=10^{-6}(360681-299965v^2+75255v^4+4827v^6-4490v^8)$.
+Give interior points integer weights $2\operatorname{round}(Dh\,w(v_i))$ and
+split the balance to $2D$ equally between the endpoints. Round ties to even
+in both recipes. The verifier checks increasing cuts and positive weights.
+Write $\pi_j$ for the normalized weights.
+
+For $l_i=\min(h,\max(0,t-v_i))$, decompose the absolute loss over the $N$
+intervals of length $h$. Integrating the two Gaussian tails at each cut gives
+the rule's risk
+\[
+ r(t)=\sum_{i=0}^{N-1}\{l_i\Phi(c_i-t)+(h-l_i)\Phi(t-c_i)\}.
+\]
+Evaluate this sum on the mesh $h/4$. Between grid actions the loss for fixed
+observation is affine in $t$ with slope of magnitude one and value at most two.
+Differentiation under the Gaussian integral, dominated by polynomial times
+Gaussian tails, gives $|r''|\le2\E|Z|+2\E|Z^2-1|\le6$ for $Z\sim N(0,1)$.
+Each mesh interval lies in one smooth piece. Linear interpolation adds at most
+$6(h/4)^2/8$ to the largest upper mesh value, including at grid actions by
+continuity.
+
+For the lower bound define the signed mixture density
+\[
+ d_i(y)=\sum_{j>i}\pi_j\phi(y-v_j)-\sum_{j\le i}\pi_j\phi(y-v_j).
+\]
+The optimal binary decision at every cut in $(v_i,v_{i+1})$ changes at its
+unique zero. The log ratio of the two positive mixtures has derivative equal
+to the difference of posterior means on strictly ordered supports, hence is
+strictly increasing. For all $i$ the verifier brackets the zero by checking
+$d_i(c_i-s)<0<d_i(c_i+s)$ at $s=1/4096$. Using $c_i$ instead of that zero
+costs at most $s^2/8$ per unit cut length, by integrating $|d_i|$ between the
+two thresholds and using $\sup|d_i'|\le\sup|\phi'|<1/4$. Integrating the
+binary optimal risks over the parameter gaps lower-bounds every rule's Bayes
+risk. The step rule therefore certifies the lower bound
+$\sum_j\pi_j r(v_j)-s^2/4$ for the continuous-observation minimax value.
+
+To initialize the normal density, apply the alternating arctangent series to
+Machin's formula $\pi/4=4\arctan(1/5)-\arctan(1/239)$. This encloses $\phi(0)$
+between successive multiples of $10^{-15}$. On the lattice $k/L$ up to $3$,
+propagate the density using the cubic lower and quadratic upper Taylor bounds for
+$\exp(-(2k-1)/(2L^2))$, rounding outwards at each step.
+The trapezoid error for $\Phi(k/L)-1/2$ is at most $k/(12L^3)$ since
+$\sup|\phi''|\le1$. Symmetry provides negative arguments and complementary
+tails. With the interpolation and Bayes corrections this gives
+\[
+ \frac{4761123}{10^7}\le R(G_1,A_1)\le\frac{4761133}{10^7}
+ <\frac12<\frac{27}{52}<r_B .
+\]
+The bounds apply to all parameters and all real observations, with both
+unbounded observation tails integrated.
+
+\section{Unrestricted diffuse risk for mixed block orders}\label{app:unrestricted}
+We prove Theorem~\ref{th:A}.
+Fix any sequence of designs under the hypotheses of the theorem. Let \(a_i=b_i^{2-k_i}\), \(w_i=\sqrt{a_i}\). Group by the actual induced partition of \(S\), ordered by least field. There are finitely many types. Along a further subsequence of any design subsequence all type masses converge. Retain just the types of positive limiting mass for the upper bound. Their combined mass tends to \(\lambda\). Throughout \(b_{\min}\to\infty\), since \(s\) is fixed. Within a retained type write \(k=k_g\), \(K=[k]\), \(W_i=\sum_{r=1}^{b_i}Y_r\) and \(\theta=E\prod_hY_h\). For \(\tau>0\) fix \(D=\Sigma+\tau I\), the population unit lower triangular \(L\) with \(LDL^\top\) diagonal, and independent \(\xi_i\sim N_k(0,\tau I)\). Write
+\[
+ U_i=L\{(W_i-b_i\mu)/\sqrt{b_i}+\xi_i\},\quad M_i=\prod_h U_{ih},\quad
+ c_A(L)=\operatorname{cum}((LY)_h:h\in A).
+\]
+
+\subsection{What the raw product actually measures}
+
+By multilinearity, independence of rows, additivity of cumulants for independent sums, and Gaussianity of the jitter, distinct-coordinate cumulants of \(U_i\) are zero for orders one and two and equal \(b_i^{1-|A|/2}c_A(L)\) at higher orders. Applying the moment--cumulant identity gives the finite-sample equality
+\[
+ b^{k/2-1} E\prod_h U_h
+ =\sum_{\pi\in\Pi(K):\min_{A\in\pi}|A|\ge3}
+ b^{|\pi|-1}\prod_{A\in\pi}c_A(L).
+\]
+The jitter must actually be added for this diagonalization argument. The unjittered transformed covariance is \(LDL^\top-\tau LL^\top\).
+
+At orders four and five the only term is the top cumulant. At six there are also ten unordered complementary triples.
+
+For a concrete failure take independent triples with respective densities \(1+u\chi_{123}\) and \(1+v\chi_{456}\) against their uniform laws, \(uv\ne0\). Then \(\Sigma=I,L=I,\theta=uv,c_K=0\). The only nonzero complementary-triple product is \(uv\). Thus the raw scaled expectation is \(buv\), even with positive jitter. Subtracting the row-level correction alone leaves bias \(buv\) relative to the target. At equal size \(b\), direct substitution into \(b\,uv\) requires a rate argument. Mere consistency does not justify it.
+
+Here is an explicit finite formula for \emph{every} row-level nuisance, including the quartic one. Put \(m_D=E\prod_{j\in D}Y_j\), \(m_\varnothing=1\), and for a tuple of indices let \(o(j_A)\) be the set of indices occurring an odd number of times. For any working unit lower triangular matrix \(L_{\mathrm w}\),
+\[
+ c_K(L_{\mathrm w})=\sum_{j_h\le h}\Big(\prod_h (L_{\mathrm w})_{h j_h}\Big)
+ \sum_{\pi\in\Pi(K)} (-1)^{|\pi|-1}(|\pi|-1)!
+              \prod_{A\in\pi}m_{o(j_A)}=\theta+h_{L_{\mathrm w}}(m_{<k}).
+\]
+Only the single-block partition with \(j_h=h\) has a top moment. A distinct-index lower triangular assignment is necessarily the identity. For \(k=4\) this is equivalently the contraction by the four rows of \(L_{\mathrm w}\) of the centered fourth-moment tensor minus the three covariance pairings of the \emph{row} tensor. Thus, even at the jittered population residualizer, one must retain the row covariance pairings in the correction. For example take \(Y_1=Y_2\) a fair sign independent of a centered pair \(Y_3,Y_4\) of correlation \(r\). The cross-group joint cumulant at \(L_{\mathrm w}=I\) vanishes and \(\theta=r\). More generally \(h_{L_{\mathrm w}}\) is a polynomial in the proper moments and the matrix entries and the displayed formula specifies it without unknown coefficients.
+
+Uniformly in the row law,
+\[
+ \Var M_i=\prod_h(LDL^\top)_{hh}+o(1)=\det D+o(1),
+ \qquad \det D\le(1+\tau)^k .
+\] Indeed, all fixed moments of the normalized centered sums are uniformly bounded (expand an even moment and exclude row labels occurring once). Their mixed moments converge to the Gaussian pairing values uniformly since higher cumulants are \(O_{k,\tau}(b^{-1/2})\). This also bounds centered fourth moments of the product. The variance controls noise; it does not control the raw-product bias.
+
+\subsection{A design split that works even with one enormous batch}
+
+In each retained type reserve one largest batch for nuisance fitting. Sort the others by decreasing size and alternate them into two folds. Each evaluation fold \(F\) fits its nuisances on \(H\), consisting of the other fold and the reserved batch. The lost top mass per type is at most \(\max a_i=o(1)\). With \(J_m(A)=\sum_{i\in A} b_i^{2-m}\), \(1\le m<k\), one has \(J_m(F)\le C J_m(H)\) eventually, and \(J_m(H)\to\infty\). For \(m=1\) each evaluation batch can be paired injectively with a preceding training batch of at least its size. For \(m\ge2\) the weights on the alternating list are nondecreasing and bounded by one, so the two sums differ by at most one. The pre-split total satisfies \(J_m\ge b_{\min}^{k-m}J_k\to\infty\). For \(m=1\), the training set also contains a largest batch of diverging size. The reserve is used by both fits, never by either evaluation sum.
+
+On \(H\), apply Proposition~\ref{th:risk} to the parity on the union of any \(m\) of this type's active pieces. Its order is exactly \(m\). Clip the estimates to \([-1,1]\). Uniformly in the row law,
+\[
+ \widehat m_T-m_T=O_P(J_{|T|}(H)^{-1/2}),\quad
+ \varnothing\ne T\subsetneq K .
+\]
+The absolute risk bound gives this tightness by Markov. No independence of the fitted moments is necessary. Construct \(\widehat{L}\) by residualizing a positive-semidefinite covariance estimate plus \(\tau I\). For instance form the covariance from the fitted first and second moments and project it in Frobenius norm onto the positive-semidefinite cone. This converges to \(\Sigma\), hence \(\widehat{L}-L=o_P(1)\), and the matrices are bounded for fixed \(k,\tau\) since inputs are clipped. In the cumulant polynomials below use the original clipped moments. The positive-semidefinite projection serves only to choose the regression matrix.
+
+\subsection{The observable polynomial and its mean}
+
+In the ring \(t_h^2=0\), write \(t_A=\prod_{h\in A}t_h\), and \([t_A]\) for coefficient extraction. This notation keeps just the mixed derivatives with distinct labels. Use \(V_i=\widehat{L}(W_i/\sqrt{b_i}+\xi_i)\). For nonempty proper \(A\) of size \(m\) estimate its conditional cumulant by
+\[
+ \widehat C_{i,A}= b_i^{1-m/2}\widehat c_A(\widehat{L})
+  +\mathbf1_{m=2}\tau(\widehat{L}\widehat{L}^\top)_{h\ell}
+  \quad(A=\{h,\ell\}\text{ in the second term}).
+\]
+Here \(\widehat c_A\) uses the tensor formula above with labels restricted to \(A\), so it needs only moments up to order \(m\), including order one when \(m=1\). Define
+\[
+ Q_i=[t_K]\exp\!\left(\sum_h t_h V_{ih}
+                  -\sum_{\varnothing\ne A\subsetneq K}\widehat C_{i,A}t_A\right).
+\]
+Its linear part in the exponent centers \(V_i\) using the training mean. Conditional on \(H\), let \(C_{i,A}\) denote the corresponding true cumulants, using that same fitted matrix, and put \(e_{i,A}=C_{i,A}-\widehat C_{i,A}\). Multiplying the cumulant generating series gives the \emph{exact} identity
+\[
+ E[Q_i\mid H]=w_i c_K(\widehat{L})+
+       \sum_{\pi\in\Pi(K):|\pi|\ge2}\prod_{A\in\pi}e_{i,A}.
+\]
+This is the multivariate Appell (Wick) polynomial construction with the top cumulant omitted from the exponent. It leaves the top signal in the mean. The cancellation follows directly from the displayed finite polynomial identity. See \citet{lukkarinen2016} for the generating-function construction.
+
+For \(m=|A|\), the estimation error of \(c_A(\widehat{L})\) is \(O_P(J_m(H)^{-1/2})\). Indeed its coefficients are bounded, the polynomial is Lipschitz on the bounded moment domain, and \(J_l\ge J_m\) for \(l\le m\). The jitter term cancels exactly. Consequently every error vector satisfies
+\[
+ \sum_{i\in F} e_{i,A}^2=O_P(J_m(F)/J_m(H))=O_P(1).
+\]
+This includes the potentially dangerous \(\sqrt{b_i}\) centering error. Each error vector also has maximum \(O_P(1)\). For any partition in the remainder, use Cauchy--Schwarz on two blocks and the maximum on all others. Its contribution to the weighted sum is \(O_P(\max_i w_i)=o_P(1)\). Finally subtract \(\sum_{i\in F}a_i h_{\widehat{L}}(\widehat m)\). Consistency of the row-level correction and bounded total \(J_k\) show the resulting conditional drift is \(\theta\sum_{i\in F}a_i+o_P(1)\). This separates the \(O(1)\) row-level correction from the higher powers of \(b_i\) in the uncorrected batch mean.
+
+\subsection{Why the sharp variance survives fitting}
+
+Compare \(Q_i\), conditionally centered on \(H\), with the centered population product \(M_i=\prod_h U_{ih}\) from the \emph{same} evaluation batch and jitter. First replace every fitted proper cumulant in the exponent by the true one at \(\widehat{L}\). The difference of the two polynomials is a finite sum, each term containing at least one \(e_{i,A}\), times other such errors and a coefficient of the oracle exponential on complementary labels. Every such oracle coefficient has uniformly bounded conditional second moment. Its variables are centered, its matrix is bounded, and all its proper cumulants of orders \(\ge2\) are bounded. On events of probability arbitrarily close to one, the errors have bounded suprema. Hence the conditional sum of variances of the weighted differences is bounded by
+\[
+ O_P(1)\,(\max_i w_i^2)\sum_{A}\sum_{i\in F}e_{i,A}^2=o_P(1).
+\]
+This bound concerns the centered differences. Independence holds within the evaluation fold conditional on its own training data.
+
+Next replace the true-cumulant polynomial at \(\widehat{L}\) by that at \(L\). After true centering both are polynomials in the same population-centered jittered variables. On bounded matrices the coefficients are uniformly Lipschitz in the matrix, since every proper cumulant of order \(m\ge2\) has bounded scale \(b_i^{1-m/2}\). The variance cost of their weighted centered difference is \(O_P(\|\widehat{L}-L\|^2\sum w_i^2)=o_P(1)\). At \(L\), pair cumulants between distinct labels are zero and every proper higher cumulant is \(O(b_{\min}^{-1/2})\). Removing those higher-cumulant terms leaves the raw centered-coordinate product, with squared conditional difference \(O(b_{\min}^{-1})\) per observation. Conditional Chebyshev (first restricting to high-probability bounds) proves the weighted centered errors are \(o_P(1)\) in each fold. Adding two such errors needs no independence between folds. In particular there is no factor-two efficiency loss.
+
+\subsection{Limit decision rule}
+
+Let $I_*$ be the evaluated information. It tends to $\lambda$. Dividing the sum of corrected fold numerators by $I_*$ gives $T$ with
+\[
+ T-\theta=I_*^{-1}\sum_{\mathrm{evaluated}} w_i(M_i-EM_i)+o_P(1).
+\]
+Along any $P_j\to P_*$ the leading variance is $v_j+o(1)$, where
+\[
+ v_j=I_*^{-2}\sum_i a_i\det D_{g(i)}(P_j).
+\]
+Each determinant is continuous in $P$ and at least $\tau^{k_{g(i)}}$. The type masses converge, so $v_j$ has a positive limit for fixed $\tau$. Uniformly bounded fourth moments and \(\sum_i w_i^4\le\max_i a_i\sum_i a_i=o(1)\) give the triangular-array CLT. The same expression with the fitted positive-semidefinite covariances (fold by fold) consistently estimates \(v_j\). Add an independent Gaussian with variance \(((1+\tau)^s/I_*-\widehat v_j)_+\). Hadamard's bound makes the padded error converge to \(N(0,(1+\tau)^s/\lambda)\).
+
+Take a clipped near-minimax absolute-loss rule for \(N(\theta,1/\lambda)\), and smooth it by convolution with a small Gaussian. Jensen and translation-invariant TV continuity of Gaussian variances give an arbitrarily small increase in worst risk. The smoothed rule is bounded and continuous. Along each convergent sequence of laws its risk on the padded statistic converges at the limiting \(\theta\). Compactness of the finite simplex bounds the supremum risk, and then \(\tau\downarrow0\) removes the variance inflation. The subsequence argument is legitimate for minimax upper bounds since designs and all deletions are deterministic on the chosen subsequence. Proposition~\ref{th:gaussian} on \(U_0(1+t\chi_S)\) gives the reverse inequality even for the full histograms. The pure fiber also has $P_tf=\widehat f(\varnothing)+t\widehat f(S)$, giving the query lower bound, including when the coefficient is zero. This proves the parity assertion through singular laws and both endpoints. A fixed query's lower-order Walsh terms can be added, when those particular terms are uniformly consistently estimable. A proper subset of the original fields can still hit all \(k\) blocks; the nuisance proof only requires proper subsets of the \emph{local signs}.
+\section{Classification at bounded information}\label{app:bounded}
+
+Throughout this appendix all coordinates have the same parameter $t$. Write $R(E,A_c)$ for the minimax absolute risk for $t$ in experiment $E$ on $A_c$. Write $Q_{b,k}$ for the experiment of the $k$ local parity sums. Proposition~\ref{th:lik} makes these sums sufficient for the full tables: the null conditional distribution of the tables given the sums is a reverse kernel for every $t$, including the endpoints. Under $P_t$ the row parity vector has mass $2^{-k}(1+t\prod_h y_h)$ by summing over the cells having those parities. Thus $Q_{b,k}$ depends only on $b,k$. Denote its likelihood coefficients in \eqref{eq:lr} by $H_m$ and their squared null norms by $w_m=\binom bm^{2-k}$.
+
+\subsection{One escaping pair of blocks}
+For $k=2$ couple each null sum $W_h/\sqrt b$ and a standard normal $X_h$ by common quantiles, independently across columns. The ordinary central limit theorem and continuity and strict increase of the normal cdf imply almost sure convergence of the standardized sums for the entire sequence. For fixed $m\le b$ set $V_{hm}=\binom bm^{1/2} U_{hm}$. The coefficient of $z^m$ in
+\[
+ (1+z/\sqrt b)^{(b+W_h)/2}(1-z/\sqrt b)^{(b-W_h)/2}
+\]
+equals $b^{-m/2}\binom bm U_{hm}$. On any fixed disk, for large $b$ the logarithm equals $zW_h/\sqrt b-z^2/2+O(b^{-1/2})$ uniformly there by Taylor's bound. Cauchy's coefficient formula gives convergence of the coefficient to $\mathrm{He}_m(X_h)/m!$, defined by the generating series $\exp(zx-z^2/2)$. Since $b^{m/2}/\sqrt{\binom bm}\to\sqrt{m!}$, we obtain $V_{hm}\to e_m(X_h):=\mathrm{He}_m(X_h)/\sqrt{m!}$ almost surely.
+
+For $X$ standard normal, taking the expectation of two such generating functions gives $\exp(zw)$, so $\E e_m(X)e_l(X)=\1_{\{m=l\}}$. For $(X_1,X_2)\sim C_t$, the corresponding expectation is $\exp(tzw)$, giving $\E_{C_t}e_m(X_1)e_l(X_2)=\1_{\{m=l\}}t^m$. Coefficient comparison follows by differentiation under a Gaussian exponential moment on every bounded disk. Both $V_{hm}$ and its limit have squared norm one. Almost sure convergence and bounded second moments imply $L^1$ convergence (truncate at height $M$ with tail cost $O(1/M)$). Testing against the truncated limit and then using Cauchy--Schwarz on its $L^2$ tail gives convergence of the cross moment to one, hence $L^2$ convergence. Column independence and the triangle inequality give $V_{1m}V_{2m}\to e_m(X_1)e_m(X_2)$ in $L^2$ under the joint null coupling.
+
+Let $\Sigma_t$ denote the correlation covariance and $L^C_t$ its density relative to $C_0$. Gaussian integration gives for $|t|<1$
+\[
+ \|L^C_t\|_2^2=(\det\Sigma_t)^{-1}
+ \det(2\Sigma_t^{-1}-\mathrm{Id})^{-1/2}=(1-t^2)^{-1}.
+\]
+Indeed the two eigenvalues inside the second determinant are $(1-t)/(1+t)$ and its reciprocal. The products $e_m(X_1)e_m(X_2)$ are orthonormal at zero. The squared projection coefficients of $L^C_t$ sum to $\sum_{m\ge0}t^{2m}=\|L^C_t\|_2^2$, proving the expansion without a completeness assumption. Proposition~\ref{th:lik} gives the discrete expansion in $V_{1m}V_{2m}$, with squared norms one and zero cross terms. On $A_\rho$ the two squared tails above $M$ are at most $\rho^{2M+2}/(1-\rho^2)$. The finitely many coupled coefficients converge in $L^2$, uniformly after multiplication by $t^m$. Taking $b\to\infty$ then $M\to\infty$ gives $\sup_{A_\rho}\|L_{b,2,t}-L^C_t\|_2\to0$. Condition the joint null coupling in either direction (randomize uniformly inside each binomial quantile interval in the discrete-to-normal direction). The two tilts of this coupling differ in TV by half the $L^1$ likelihood difference. Their marginals yield both claimed simulations.
+
+In particular the limiting Gram kernel is $(1-tu)^{-1}$. The expansion gives $L^C_t=1+t X_1X_2+O_{L^2}(t^2)$ near zero. For $G_1$, the expansion of $\exp(tX-t^2/2)$ has score $X$ with squared remainder $e^{t^2}-1-t^2$. Thus the local TV slopes against zero are respectively $\E|X_1X_2|/2=1/\pi$ and $\E|X|/2=1/\sqrt{2\pi}$, using $\int_0^\infty x e^{-x^2/2}\,dx=1$. Mutual simulation error zero would preserve pairwise TV by contraction.
+
+\subsection{Extracting and filling the persistent product}
+Extract a subsequence with $I_j\to I$. Every multiplicity of a fixed $(b,k)$ is bounded by $\sup I_j/b^{2-k}$, so diagonal extraction makes all these counts eventually constant coordinatewise. Write $m_{bk}$ for their limits. Fatou gives $\lambda_{\mathrm{atom}}=\sum m_{bk} b^{2-k}\le I$. The sizes of all $k=1$ batches are bounded. The total number of $k=2$ batches is bounded; make it constant and sort their sizes. On a further subsequence each sorted size stabilizes or diverges. Call the number diverging $r$. For each integer $M$ choose a stage $J_M$ after which every count for $b\le M$, $1\le k\le s$, agrees with its limit and every diverging two-block size exceeds $M$. Increase $J_M$ strictly with $M$. Taking $B_j=M$ between successive stages yields a matched prefix $b\le B_j$ with $B_j\uparrow\infty$. After removing this prefix and the $r$ pairs, all remaining orders are at least three and their sizes exceed $B_j$. Their maximal information tends to zero (take zero for an empty row), and their mass tends to $d=I-r-\lambda_{\mathrm{atom}}$.
+
+Construct $E_{\mathrm{atom}}$ as the countable independent product of the persistent laws, with their ordinary probabilities at all $t\in A_1$. For $k\ge3$, the binomial bound for $1\le m<b$ gives uniformly on $A_\rho$
+\[
+ K_{b,k}(t,t)-1\le b^{2-k}\rho^2/(1-\rho^2)+\rho^{2b}
+ \le C_{\rho,s} b^{2-k}.
+\]
+The last constant exists since $\sup_b b^{s}\rho^{2b}<\infty$. Beyond a fixed prefix all factors have $k\ge3$. Order by size and include all finitely many low-order factors in the prefix. For a finite subproduct of the remaining tail of information at most $h$, the product likelihood under the product null has squared norm at most $\exp(C_{\rho,s}h)$. For nested finite tail products with likelihoods $L_n,L_m$, $n>m$, independence gives $\|L_n-L_m\|_2^2=\|L_m\|_2^2(\|L_{(m,n]}\|_2^2-1)$. The remaining mass tends to zero, so these likelihoods are Cauchy in $L^2$, uniformly on $A_\rho$. Their limit for each $t$ is nonnegative, has mean one and integrates on every cylinder to its true product probability. Uniqueness of probability on the product sigma-field identifies the limit as the infinite-tail density. Discarding the tail is exact. Appending independent null observations in the tail costs at most $\tfrac12\sqrt{\exp(C_{\rho,s}h)-1}$ uniformly. This tends to zero for the chosen growing prefixes.
+
+For the unmatched remainder at $d>0$, Proposition~\ref{th:gaussian} now applies. At $d=0$ the same finite-product bound makes its null simulation exact up to $o(1)$ on $A_\rho$. Each escaping two-block batch converges in both directions by the preceding proof. Tensor the separate kernels independently: changing one output factor at a time bounds the product TV error by the sum of the errors. The countable tail is one factor in this bound and $r$ is fixed. The design extraction was independent of $\rho$, proving the interior assertion on every compact interior.
+
+\subsection{Absolute risk on the closed fiber}
+A kernel attenuating $t$ to $ct$, $0<c<1$, exists for each product. Use the binomial splits of Appendix~\ref{app:gaussian} in each histogram. In a $C_t$ observation keep $X_1$ and replace $X_2$ by $cX_2+\sqrt{1-c^2}Z$, with fresh standard normal $Z$. At positive $d$ replace a location observation $Y$ by $cY+\sqrt{(1-c^2)/d}\,Z$. At $d=0$ keep its parameter-free law. Independent draws implement these kernels on countably many factors, since coordinatewise kernels define a measurable product kernel by cylinder sets and the monotone class theorem. This works also for the possibly singular endpoint laws. For $H=E_j,F$ and $R_c(H)=R(H,A_c)$, applying an interior rule after attenuation costs at most $|t-ct|\le1-c$ extra loss, giving
+\[
+ R_c(H)\le R_1(H)\le R_c(H)+1-c .
+\]
+On $A_c$ clipping gives loss at most two and bidirectional simulation changes its minimax value by at most twice the Le Cam distance. Send $j\to\infty$ then $c\uparrow1$.
+
+\subsection{The diffuse remainder conditional on its flags}
+In the remainder let $f_i$ denote the value of the observed sign $H_b$ in batch $i$. Its probability is $(1+f_i t^b)/2$. At the null it is fair. Complementing a subset in each column gives $H_{b-m}=H_b H_m$. Hence for $m,l<b/2$ the conditional null Gram matrix given $H_b=f$ is the original diagonal matrix: the extra term $f\E_0 H_{b-m}H_l$ vanishes. If $b$ is even the middle coefficient vanishes on the negative flag and has doubled squared norm on the positive flag, orthogonal to all lower degrees. Dividing the grouped full likelihood by $1+ft^b$ leaves constant one, coefficient
+\[
+ \alpha_m(t,f)=\frac{t^m+ft^{b-m}}{1+ft^b}\quad(1\le m<b/2)
+\]
+and, for a positive even middle flag, coefficient $t^{b/2}/(1+t^b)$ on $H_{b/2}$. Extend ratios continuously from the interior for a zero-probability endpoint flag; the resulting finite-space conditional law is a probability law. With $x=|t|$, the absolute ratios are $(x^m\pm x^{b-m})/(1\pm x^b)$, both at most one by factoring $1\pm x^b-x^m\mp x^{b-m}$. Moreover
+\[
+ |\alpha_1-t|\le x^{b-1}(1-x^2)/(1-x^b)\le 2/b
+\]
+since $\sum_{\ell=0}^{b-1}x^\ell\ge b x^{b-1}$. Put $a=b^{2-k}$ and $p=k-2$. Above degree one the squared conditional contribution is bounded, for $b\ge6$, by $2[\binom b2^{-p}+b\binom b3^{-p}]=O_s(a^2)$. Thus the conditional likelihood has form $1+tH_1+D_i$ where $D_i$ is centered and $\E_0[D_i^2\mid f_i]\le C_s(a_i^2+a_i/b_i^2)$. The conditional $H_1$ has mean zero, variance $a_i$ and fourth moment at most $3^s a_i^2$ for $b_i>4$. Indeed multiplication by the flag inserts the product of all $b_i$ signs in each column, orthogonal to any polynomial of degree at most four in that column.
+
+Fix an arbitrary sequence of flag vectors. The conditional nulls are products. If $d>0$, the score sum converges to $N(0,d)$ by Lyapunov, and the squared-score sum tends to $d$ in probability by its variance bound. For any sequence $t_j\to t$ in $A_1$ the independent centered remainders have total variance $o(1)$ by the preceding estimates. Their sum and their sum of squares tend to zero in probability. The maximum score tends to zero by the fourth moments. For the conditional product likelihood $L_{j,t_j}$, the expansion in \eqref{eq:weaklog} therefore gives
+\[
+ \log L_{j,t_j}=t_j\sum_i H_{i1}-dt_j^2/2+o_P(1).
+\]
+Couple the conditional null sum by quantiles to $Z\sim N(0,d)$ and fill the conditional observations given this sum. The exact conditional single-batch squared likelihood norm is $1+\alpha_1^2a_i+O_s(a_i^2)$, so the product tends to $\exp(dt^2)$. Under this coupling the likelihood tends in probability to $\exp(tZ-dt^2/2)$ and is bounded in $L^2$, hence converges in $L^1$. The Gaussian likelihood at $t_j$ also converges in $L^1$ to that at $t$, by its explicit second moments. The couplings depend only on the flag vector and the design. Failure of uniform $L^1$ convergence would select flag vectors and parameters with errors bounded away from zero; compactness gives a parameter subsequence just treated. At $d=0$, the conditional product squared likelihood norm is uniformly $1+o(1)$, so appending the conditional null suffices. In either case condition the coupling in both directions separately for each (finite-valued) flag vector. The common Gaussian marginal is independent of the flags under the target product at each $t$. Keeping the flags exactly and mixing the conditional TV bounds proves closed-interval equivalence to the row's flags times $G_d$.
+
+\subsection{Two boundary deficiencies}
+For the dyadic experiment write $D_j=\bigotimes_{i=1}^j Q_{2^i,3}$. Its natural infinite product $D_\infty$ projects exactly to $D_j$. Under every $0<t<1$ the first negative flag index $N$ is finite almost surely, because independent negative flags eventually have probability at least $1/4$. As $t\uparrow1$, $\Prob_t(N\le M)\to0$ at every fixed $M$. Fix $j,K$ and $\eps>0$. Recursively pick $t_h$ sufficiently close to one that $D_{j,t_h}$ is within $\eps$ of $D_{j,1}$ (finite polynomial probabilities) and $\Prob_{t_h}(N\le M_{h-1})<\eps$, starting at $M_0=0$. Then choose $M_h$ so $\Prob_{t_h}(N>M_h)<\eps$. The disjoint intervals decode $K$ equally likely parameters with success at least $1-2\eps$. In $D_j$ any randomized decoder has success at most $1/K+\eps$ by replacing each law by $D_{j,1}$. Composing any forward kernel with the interval decoder shows $\delta(D_j,D_\infty)\ge1-3\eps-1/K$. This gives one at each finite $j$. Deleting any $M$ batches leaves limiting information at least $\sum_{i>M}2^{-i}=2^{-M}$, with equality for deleting the first $M$.
+
+For a single size-diverging even batch of order $k\ge3$, the remainder has $d=0$ and is within $o(1)$ in both directions of one flag. Its positive probability ranges over $[1/2,1]$ as $t$ runs through $A_1$. From the trivial experiment a kernel chooses a fixed probability $q$. Its worst flag error is $\max(|q-1/2|,|q-1|)$, minimized at $3/4$ with value $1/4$. Projection gives the same lower bound for the full batch, and the conditional filling kernel gives the matching upper bound up to $o(1)$. Thus the exact limiting reverse deficiency is $1/4$.
+
+
+\subsection{A compact interior obstruction}\label{app:nuisance}
+For Proposition~\ref{prop:obstruction}, restrict the two-parameter density to $t=0$, $|u|\le1/4$. At design $E_j$ the top information is $j/j=1$ and the marginal information is $j^2$. The first-column positive count is $\operatorname{Bin}(j^2,(1+u)/2)$. Fix $n$, $K\ge2$ and $\eta>0$. The probabilities of every finite early log depend continuously on $u$, so choose $K$ distinct values sufficiently close to zero that $\TV(E_{n,u},E_{n,0})\le\eta$ for all of them. Replacing each of the $K$ laws by the common null bounds the uniform-prior success of every early decoder by $1/K+\eta$. Let $h>0$ be their minimum spacing. At design $m$ the first-column sign mean has variance at most $1/m^2$; nearest-mean decoding fails with probability at most $4/(m^2h^2)$. Composing any kernel from $E_n$ to $E_m$ with that decoder proves
+\[
+ \delta(E_n,E_m)\ge 1-\frac{4}{m^2h^2}-\frac1K-\eta .
+\]
+Take $m\to\infty$ before $K\to\infty$ and $\eta\downarrow0$. Every subsequence fails the Cauchy criterion in Le Cam distance. Restriction of a successful simulator on the full simplex would give one on this compact segment.
+\section{Exact finite checks}\label{app:checks}
+For a nondegenerate check of Proposition~\ref{th:risk} take the row law on $(--+),(+--),(+++),(+-+)$ with weights $1,2,4,3$ divided by ten. Three singleton-block batches of sizes $(2,2,3)$ lie in one dyadic bucket. Convolve the integer row weights separately within each batch, enumerate the $2000$ distinct tuples of parity-sum vectors, and weight each by its probability. This gives $\E K=16/125$, $\E U=2/5$, and $\Var U=184295473/160781250$. Eleven independent groups have $I=44/3>\tau_3=14$ and $J=11/1532$. The variance of their mean before projection is $184295473/1768593750$.
+
+Use the specific signed shell witness of Appendix~\ref{app:kl} to fix the
+endpoint laws. Convolve each law $b$ times over all four positive counts.
+All $(b+1)^4$ atoms have positive mass at both endpoints. The resulting
+divergences, to six decimal places, are
+\[
+\begin{array}{r|rr}
+ b & \chi^2(q_1\|q_0) & D(q_1\|q_0)\\ \hline
+ 1 & 18.985874 & 2.607652\\
+ 2 & 145.548502 & 1.519909\\
+ 3 & 1539.214730 & 1.687493\\
+ 4 & 17435.058977 & 1.219084
+\end{array}
+\]
+The Pearson divergence grows across these sizes. The KL increase from $b=2$ to $b=3$ is compatible with its asymptotic order $1/b$.
+
+The standalone verifier needs Python 3.10 or later. Run
+\begin{center}
+\texttt{python3 -I -S reproduce\_verification.py}
+\end{center}
+The verifier checks the complete likelihood, unequal-size kernels and ranked confidence bounds, signed paths, dual programs, pilot decisions, boundary flags and bounded Gaussian risk. It also checks the residual cubic, exact square-free convolution and cumulant subtraction at orders four through six, the independent-triples bias, and the finite nuisance packing bound. All computations use the standard library. The expected last line is \texttt{PASS v1.3.1}.
+\end{document}

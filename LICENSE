@@ -1,0 +1,12 @@
+Rights notice
+
+The original manuscript and verification code are provided with all rights
+reserved by their respective copyright holders. This file grants no open-source
+or Creative Commons license. Any platform terms and separately granted rights
+apply according to their own terms.
+
+Third-party TeX build files retain their upstream terms and notices.
+- jmlr.cls and jmlrutils.sty: Nicola Talbot, LaTeX Project Public License 1.3 or later.
+- algorithm2e.sty: Christophe Fiorio, LaTeX Project Public License 1.3 or later.
+- plainnat.bst: standard natbib BibTeX style. See the notices in that file.
+LPPL: https://www.latex-project.org/lppl/
